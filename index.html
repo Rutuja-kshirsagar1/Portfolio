@@ -65,41 +65,66 @@
         <div class="story-image"></div>
         <div class="container">
             <h2 class="section-title">My Journey</h2>
+            <p class="section-subtitle">From curiosity to code: the milestones that shaped me</p>
             <div class="timeline">
                 <div class="timeline-item">
+                    <div class="timeline-node"><i class="fas fa-graduation-cap"></i></div>
                     <div class="timeline-content">
+                        <span class="timeline-step">Year 1</span>
+                        <span class="timeline-number">01</span>
                         <h3>Beginning the IT Journey</h3>
                         <p>Started my B.Tech in Information Technology with a curiosity about how technology can solve real-world problems.</p>
+                        <div class="timeline-tags"><span>B.Tech IT</span><span>Curiosity</span></div>
                     </div>
                 </div>
                 <div class="timeline-item">
+                    <div class="timeline-node"><i class="fas fa-chart-line"></i></div>
                     <div class="timeline-content">
-                        <h3>Discovering Data fields</h3>
-                        <p>Found my passion for data analysis and machine learning during my second year, fascinated by how data tells stories and drives decisionsn and how ml model does prediction.</p>
+                        <span class="timeline-step">Year 2</span>
+                        <span class="timeline-number">02</span>
+                        <h3>Discovering Data Fields</h3>
+                        <p>Found my passion for data analysis and machine learning, fascinated by how data tells stories, drives decisions and how ML models make predictions.</p>
+                        <div class="timeline-tags"><span>Data Analysis</span><span>Machine Learning</span></div>
                     </div>
                 </div>
                 <div class="timeline-item">
+                    <div class="timeline-node"><i class="fas fa-certificate"></i></div>
                     <div class="timeline-content">
+                        <span class="timeline-step">Milestone</span>
+                        <span class="timeline-number">03</span>
                         <h3>First Certification</h3>
-                        <p>Completed TCS iON Career Edge program, gaining essential professional skills in communication and business etiquette.</p>
+                        <p>Completed the TCS iON Career Edge program, gaining essential professional skills in communication and business etiquette.</p>
+                        <div class="timeline-tags"><span>TCS iON</span><span>Soft Skills</span></div>
                     </div>
                 </div>
                 <div class="timeline-item">
+                    <div class="timeline-node"><i class="fas fa-code"></i></div>
                     <div class="timeline-content">
+                        <span class="timeline-step">Skill Building</span>
+                        <span class="timeline-number">04</span>
                         <h3>Technical Skill Development</h3>
                         <p>Mastered Power BI, Python for data analysis, and strengthened my database management skills with MySQL.</p>
+                        <div class="timeline-tags"><span>Power BI</span><span>Python</span><span>MySQL</span></div>
                     </div>
                 </div>
                 <div class="timeline-item">
+                    <div class="timeline-node"><i class="fas fa-briefcase"></i></div>
                     <div class="timeline-content">
+                        <span class="timeline-step">Experience</span>
+                        <span class="timeline-number">05</span>
                         <h3>Virtual Internships</h3>
-                        <p>Engaged in Deloitte's data analyst simulation and EduSkills AI-ML program, applying skills to real-world scenarios.</p>
+                        <p>Engaged in Deloitte's data analyst simulation and the EduSkills AI-ML program, applying my skills to real-world scenarios.</p>
+                        <div class="timeline-tags"><span>Deloitte</span><span>EduSkills</span><span>AI/ML</span></div>
                     </div>
                 </div>
                 <div class="timeline-item">
+                    <div class="timeline-node"><i class="fas fa-rocket"></i></div>
                     <div class="timeline-content">
+                        <span class="timeline-step">Today</span>
+                        <span class="timeline-number">06</span>
                         <h3>Present Day</h3>
                         <p>Continuing to learn and grow, seeking opportunities to apply my data analysis skills to meaningful projects.</p>
+                        <div class="timeline-tags"><span>Growing</span><span>Open to opportunities</span></div>
                     </div>
                 </div>
             </div>
@@ -837,10 +862,14 @@ Achieved 1st rank in the fifth semester of the Bachelor of Technology program, r
     </footer>
 
     <!-- AI Chatbot Widget -->
+    <div id="chatbot-greeting" class="chatbot-greeting" role="status" aria-live="polite">
+        <button class="greeting-close" id="greeting-close" aria-label="Dismiss greeting">&times;</button>
+        <div class="greeting-name"><span class="online-dot"></span> Rutuja's AI Twin</div>
+        <p id="greeting-text" data-text="Hi there! 👋 Welcome to my portfolio. I'm Rutuja's AI assistant. Ask me anything about her skills, projects or internships!"></p>
+    </div>
     <button id="chatbot-toggle" class="chatbot-toggle" aria-label="Chat with Rutuja's AI assistant" aria-expanded="false" aria-controls="chatbot-window">
         <i class="fas fa-comment-dots chat-icon-open"></i>
         <i class="fas fa-times chat-icon-close"></i>
-        <span class="chatbot-tooltip">Ask my AI twin 👋</span>
     </button>
     <div id="chatbot-window" class="chatbot-window" role="dialog" aria-label="AI Portfolio Assistant" aria-hidden="true">
         <div class="chatbot-header">
