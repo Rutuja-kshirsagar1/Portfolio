@@ -683,3 +683,81 @@ document.addEventListener('DOMContentLoaded', function () {
         markSeen();
     }
 });
+
+
+/* ===== Journey v3: rocket progress, chapter HUD, 3D tilt ===== */
+document.addEventListener('DOMContentLoaded', function () {
+    const section = document.getElementById('journey');
+    if (!section) return;
+    const timeline = section.querySelector('.timeline');
+    const items = Array.from(timeline.querySelectorAll('.timeline-item'));
+    if (!items.length) return;
+
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    section.classList.add('js-journey');
+
+    const progress = document.createElement('div');
+    progress.className = 'timeline-progress';
+    const rocket = document.createElement('div');
+    rocket.className = 'timeline-rocket';
+    rocket.innerHTML = '<i class="fas fa-rocket"></i>';
+    timeline.appendChild(progress);
+    timeline.appendChild(rocket);
+
+    const hudNum = document.getElementById('hud-num');
+    const hudTitle = document.getElementById('hud-title');
+    const hudFill = document.getElementById('hud-fill');
+    const titles = items.map(function (it) { return it.querySelector('h3').textContent; });
+    let ticking = false;
+
+    function update() {
+        ticking = false;
+        const rect = timeline.getBoundingClientRect();
+        const focus = window.innerHeight * 0.55;
+        const h = Math.max(0, Math.min(rect.height, focus - rect.top));
+        progress.style.height = h + 'px';
+        rocket.style.top = h + 'px';
+
+        let reached = 0;
+        items.forEach(function (item) {
+            const nr = item.querySelector('.timeline-node').getBoundingClientRect();
+            const on = nr.top + nr.height / 2 <= focus;
+            item.classList.toggle('reached', on);
+            if (on) reached++;
+        });
+
+        const cur = Math.max(1, reached);
+        if (hudNum) hudNum.textContent = String(cur).padStart(2, '0');
+        if (hudTitle) hudTitle.textContent = titles[cur - 1];
+        if (hudFill) hudFill.style.width = (rect.height ? (h / rect.height) * 100 : 0) + '%';
+        rocket.classList.toggle('done', h >= rect.height - 1);
+    }
+
+    function requestUpdate() {
+        if (!ticking) { ticking = true; requestAnimationFrame(update); }
+    }
+    window.addEventListener('scroll', requestUpdate, { passive: true });
+    window.addEventListener('resize', requestUpdate);
+    update();
+
+    // 3D tilt + cursor glow on cards (mouse devices only)
+    if (!reduceMotion && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+        section.querySelectorAll('.timeline-content').forEach(function (card) {
+            card.addEventListener('mousemove', function (e) {
+                const r = card.getBoundingClientRect();
+                const px = (e.clientX - r.left) / r.width;
+                const py = (e.clientY - r.top) / r.height;
+                card.style.setProperty('--ry', ((px - 0.5) * 10).toFixed(2) + 'deg');
+                card.style.setProperty('--rx', ((0.5 - py) * 8).toFixed(2) + 'deg');
+                card.style.setProperty('--gx', (px * 100).toFixed(1) + '%');
+                card.style.setProperty('--gy', (py * 100).toFixed(1) + '%');
+            });
+            card.addEventListener('mouseleave', function () {
+                card.style.setProperty('--rx', '0deg');
+                card.style.setProperty('--ry', '0deg');
+                card.style.setProperty('--gx', '50%');
+                card.style.setProperty('--gy', '0%');
+            });
+        });
+    }
+});
