@@ -26,6 +26,7 @@
                     <li><a href="#academic-scores">Academic</a></li> 
                     <li><a href="#about">About</a></li>
                     <li><a href="#contact">Contact</a></li>
+                    <li><a href="#" id="nav-chat-link">Ask AI</a></li>
                 </ul>
                 <div class="hamburger">
                     <i class="fas fa-bars"></i>
@@ -834,6 +835,29 @@ Achieved 1st rank in the fifth semester of the Bachelor of Technology program, r
             </div>
         </div>
     </footer>
+
+    <!-- AI Chatbot Widget -->
+    <button id="chatbot-toggle" class="chatbot-toggle" aria-label="Chat with Rutuja's AI assistant" aria-expanded="false" aria-controls="chatbot-window">
+        <i class="fas fa-comment-dots chat-icon-open"></i>
+        <i class="fas fa-times chat-icon-close"></i>
+        <span class="chatbot-tooltip">Ask my AI twin 👋</span>
+    </button>
+    <div id="chatbot-window" class="chatbot-window" role="dialog" aria-label="AI Portfolio Assistant" aria-hidden="true">
+        <div class="chatbot-header">
+            <div>
+                <strong>Rutuja's AI Assistant</strong>
+                <small>Ask about my skills, projects &amp; experience</small>
+            </div>
+            <button id="chatbot-close" aria-label="Close chat"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="chatbot-loading" id="chatbot-loading">
+            <div class="chatbot-spinner"></div>
+            <p>Waking up the assistant…<br><small>First load can take up to a minute.</small></p>
+        </div>
+        <iframe id="chatbot-frame" title="Rutuja Kshirsagar AI Portfolio Assistant"
+                data-src="https://digital-twin-1-zqy8.onrender.com/" loading="lazy"
+                allow="clipboard-write"></iframe>
+    </div>
 
     <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
     <script src="script.js"></script>
