@@ -598,22 +598,41 @@ gsap.utils.toArray('.table-row').forEach((row, i) => {
 
 /* ===== AI Chatbot Widget ===== */
 document.addEventListener('DOMContentLoaded', function () {
+    const AUTO_OPEN_POPUP = true;      // set false to only show the greeting bubble
+    const GREETING_DELAY = 2500;       // ms after page load
+    const AUTO_OPEN_DELAY = 9000;      // ms after page load (desktop only)
+
     const toggle = document.getElementById('chatbot-toggle');
     const win = document.getElementById('chatbot-window');
     const closeBtn = document.getElementById('chatbot-close');
     const frame = document.getElementById('chatbot-frame');
     const loading = document.getElementById('chatbot-loading');
     const navLink = document.getElementById('nav-chat-link');
+    const greeting = document.getElementById('chatbot-greeting');
+    const greetingText = document.getElementById('greeting-text');
+    const greetingClose = document.getElementById('greeting-close');
     if (!toggle || !win || !frame) return;
 
     let loaded = false;
+    let userInteracted = false;
+    let typeTimer = null;
+
+    function seenThisSession() {
+        try { return sessionStorage.getItem('chatbotGreeted') === '1'; } catch (e) { return false; }
+    }
+    function markSeen() {
+        try { sessionStorage.setItem('chatbotGreeted', '1'); } catch (e) {}
+    }
+
+    function hideGreeting() {
+        greeting.classList.remove('show');
+        clearInterval(typeTimer);
+    }
 
     function openChat() {
-        // Load the iframe only on first open (saves bandwidth, wakes Render server on demand)
-        if (!loaded) {
-            frame.src = frame.dataset.src;
-            loaded = true;
-        }
+        userInteracted = true;
+        hideGreeting();
+        if (!loaded) { frame.src = frame.dataset.src; loaded = true; }
         win.classList.add('open');
         toggle.classList.add('open');
         toggle.setAttribute('aria-expanded', 'true');
@@ -627,29 +646,40 @@ document.addEventListener('DOMContentLoaded', function () {
         win.setAttribute('aria-hidden', 'true');
     }
 
-    frame.addEventListener('load', function () {
-        if (loaded) loading.classList.add('hidden');
-    });
-
-    toggle.addEventListener('click', function () {
-        win.classList.contains('open') ? closeChat() : openChat();
-    });
-    closeBtn.addEventListener('click', closeChat);
-    if (navLink) {
-        navLink.addEventListener('click', function (e) { e.preventDefault(); openChat(); });
+    function showGreeting() {
+        if (userInteracted || win.classList.contains('open')) return;
+        const text = greetingText.dataset.text;
+        greetingText.textContent = '';
+        greetingText.classList.add('typing');
+        greeting.classList.add('show');
+        let i = 0;
+        typeTimer = setInterval(function () {
+            greetingText.textContent = text.slice(0, ++i);
+            if (i >= text.length) {
+                clearInterval(typeTimer);
+                greetingText.classList.remove('typing');
+            }
+        }, 28);
     }
-    document.addEventListener('keydown', function (e) {
-        if (e.key === 'Escape') closeChat();
-    });
 
-    // Warm up the Render free-tier server in the background so the first chat is fast
+    frame.addEventListener('load', function () { if (loaded) loading.classList.add('hidden'); });
+    toggle.addEventListener('click', function () { win.classList.contains('open') ? closeChat() : openChat(); });
+    closeBtn.addEventListener('click', closeChat);
+    greeting.addEventListener('click', openChat);
+    greetingClose.addEventListener('click', function (e) { e.stopPropagation(); userInteracted = true; hideGreeting(); });
+    if (navLink) navLink.addEventListener('click', function (e) { e.preventDefault(); openChat(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeChat(); });
+
+    // Warm up the Render free-tier server so the first chat is fast
     fetch(frame.dataset.src, { mode: 'no-cors' }).catch(function () {});
 
-    // Gentle nudge after a few seconds
-    setTimeout(function () {
-        if (!win.classList.contains('open')) {
-            toggle.classList.add('nudge');
-            setTimeout(function () { toggle.classList.remove('nudge'); }, 4000);
+    // Greeting on first visit of the session
+    if (!seenThisSession()) {
+        setTimeout(showGreeting, GREETING_DELAY);
+        // Auto-open the popup on desktop only (full-screen popup would be intrusive on phones)
+        if (AUTO_OPEN_POPUP && window.innerWidth > 768) {
+            setTimeout(function () { if (!userInteracted) openChat(); }, AUTO_OPEN_DELAY);
         }
-    }, 5000);
+        markSeen();
+    }
 });
