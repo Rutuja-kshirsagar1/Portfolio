@@ -595,3 +595,61 @@ gsap.utils.toArray('.table-row').forEach((row, i) => {
         }
     );
 });
+
+/* ===== AI Chatbot Widget ===== */
+document.addEventListener('DOMContentLoaded', function () {
+    const toggle = document.getElementById('chatbot-toggle');
+    const win = document.getElementById('chatbot-window');
+    const closeBtn = document.getElementById('chatbot-close');
+    const frame = document.getElementById('chatbot-frame');
+    const loading = document.getElementById('chatbot-loading');
+    const navLink = document.getElementById('nav-chat-link');
+    if (!toggle || !win || !frame) return;
+
+    let loaded = false;
+
+    function openChat() {
+        // Load the iframe only on first open (saves bandwidth, wakes Render server on demand)
+        if (!loaded) {
+            frame.src = frame.dataset.src;
+            loaded = true;
+        }
+        win.classList.add('open');
+        toggle.classList.add('open');
+        toggle.setAttribute('aria-expanded', 'true');
+        win.setAttribute('aria-hidden', 'false');
+    }
+
+    function closeChat() {
+        win.classList.remove('open');
+        toggle.classList.remove('open');
+        toggle.setAttribute('aria-expanded', 'false');
+        win.setAttribute('aria-hidden', 'true');
+    }
+
+    frame.addEventListener('load', function () {
+        if (loaded) loading.classList.add('hidden');
+    });
+
+    toggle.addEventListener('click', function () {
+        win.classList.contains('open') ? closeChat() : openChat();
+    });
+    closeBtn.addEventListener('click', closeChat);
+    if (navLink) {
+        navLink.addEventListener('click', function (e) { e.preventDefault(); openChat(); });
+    }
+    document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') closeChat();
+    });
+
+    // Warm up the Render free-tier server in the background so the first chat is fast
+    fetch(frame.dataset.src, { mode: 'no-cors' }).catch(function () {});
+
+    // Gentle nudge after a few seconds
+    setTimeout(function () {
+        if (!win.classList.contains('open')) {
+            toggle.classList.add('nudge');
+            setTimeout(function () { toggle.classList.remove('nudge'); }, 4000);
+        }
+    }, 5000);
+});
