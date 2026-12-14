@@ -1858,3 +1858,128 @@ body.scrolled .floating-btn {
     .chatbot-toggle, .chatbot-toggle::before, .chatbot-toggle .chat-icon-open, .online-dot { animation: none; }
     .chatbot-toggle { transform: none; }
 }
+
+
+/* ===== Journey v3: interactive, scroll-driven ===== */
+#journey.story-section {
+    overflow: visible;
+    overflow: clip;          /* keeps the sticky chapter bar working */
+}
+#journey > .container { position: relative; z-index: 1; }
+#journey::before, #journey::after {
+    content: '';
+    position: absolute;
+    z-index: 0;
+    border-radius: 50%;
+    pointer-events: none;
+    animation: spinSlow 45s linear infinite;
+}
+#journey::before { top: 70px; left: -140px; width: 340px; height: 340px; border: 2px dashed rgba(37, 99, 235, 0.2); }
+#journey::after  { bottom: 60px; right: -160px; width: 420px; height: 420px; border: 2px dashed rgba(124, 58, 237, 0.2); animation-direction: reverse; }
+@keyframes spinSlow { to { transform: rotate(360deg); } }
+
+/* Sticky chapter HUD */
+.journey-hud {
+    position: sticky;
+    top: 88px;
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    width: max-content;
+    max-width: 100%;
+    margin: 0 auto 44px;
+    padding: 10px 22px;
+    border-radius: 40px;
+    background: rgba(255, 255, 255, 0.82);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(37, 99, 235, 0.2);
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.1);
+    font-size: 0.85rem;
+}
+.hud-chapter { font-family: 'Orbitron', sans-serif; font-weight: 700; color: var(--primary); white-space: nowrap; }
+.hud-chapter b { font-size: 1.05rem; color: var(--secondary); }
+.hud-title { font-weight: 600; color: var(--dark); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hud-bar { width: 90px; height: 6px; border-radius: 6px; background: #e2e8f0; overflow: hidden; flex-shrink: 0; }
+.hud-bar i { display: block; height: 100%; width: 0; background: linear-gradient(to right, var(--primary), var(--secondary), var(--accent)); transition: width 0.2s linear; }
+
+/* Base line becomes a faint track; the glowing progress line fills it as you scroll */
+#journey .timeline::after { background: rgba(148, 163, 184, 0.3); box-shadow: none; }
+.timeline-progress {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    width: 4px;
+    height: 0;
+    margin-left: -2px;
+    border-radius: 4px;
+    background: linear-gradient(to bottom, var(--primary), var(--secondary), var(--accent));
+    box-shadow: 0 0 14px rgba(124, 58, 237, 0.55);
+    z-index: 1;
+}
+.timeline-rocket {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    width: 40px;
+    height: 40px;
+    margin: -20px 0 0 -20px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #fff;
+    color: var(--secondary);
+    font-size: 1rem;
+    box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.25), 0 0 26px rgba(124, 58, 237, 0.6);
+    z-index: 3;
+    pointer-events: none;
+}
+.timeline-rocket i { transform: rotate(135deg); }
+.timeline-rocket.done i { animation: rocketBob 1.4s ease-in-out infinite; }
+@keyframes rocketBob { 50% { transform: rotate(135deg) translate(3px, -3px); } }
+
+/* Nodes light up as the rocket reaches them */
+.timeline-node { transition: background 0.4s ease, color 0.4s ease, box-shadow 0.4s ease, transform 0.3s ease; }
+#journey.js-journey .timeline-item:not(.reached) .timeline-node {
+    background: #e2e8f0;
+    color: #94a3b8;
+    box-shadow: 0 0 0 3px rgba(148, 163, 184, 0.2);
+}
+#journey .timeline-item.reached .timeline-node::after {
+    content: '';
+    position: absolute;
+    inset: -6px;
+    border-radius: 50%;
+    border: 2px solid var(--secondary);
+    opacity: 0;
+    animation: nodeRipple 2.4s ease-out infinite;
+}
+@keyframes nodeRipple { 0% { transform: scale(0.8); opacity: 0.8; } 100% { transform: scale(1.7); opacity: 0; } }
+
+/* Cards: dim until reached, 3D tilt + glow that follows the cursor */
+#journey .timeline-content {
+    background:
+        radial-gradient(circle at var(--gx, 50%) var(--gy, 0%), rgba(37, 99, 235, 0.12), transparent 55%),
+        #ffffff;
+    transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+    transition: transform 0.15s ease-out, box-shadow 0.3s ease, border-color 0.3s ease, opacity 0.5s ease, filter 0.5s ease;
+    will-change: transform;
+}
+#journey .timeline-content:hover {
+    transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-6px);
+}
+#journey.js-journey .timeline-item:not(.reached) .timeline-content { opacity: 0.55; filter: saturate(0.5); }
+
+@media (max-width: 992px) {
+    .timeline-progress { left: 23px; }
+    .timeline-rocket { left: 23px; }
+    .journey-hud { top: 76px; padding: 8px 16px; gap: 10px; font-size: 0.78rem; }
+    .hud-bar { width: 50px; }
+    .hud-title { max-width: 150px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    #journey::before, #journey::after, .timeline-rocket.done i, #journey .timeline-item.reached .timeline-node::after { animation: none; }
+    #journey .timeline-content { transform: none !important; }
+}
