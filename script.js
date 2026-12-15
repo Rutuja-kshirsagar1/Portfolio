@@ -955,22 +955,7 @@ function animateSkillBars() {
 gsap.registerPlugin(ScrollTrigger);
 
 // Animate elements on scroll
-gsap.utils.toArray('.cert-card').forEach(item => {
-    gsap.fromTo(item, 
-        { opacity: 0, y: 50 },
-        { 
-            opacity: 1, 
-            y: 0, 
-            clearProps: 'transform',
-            duration: 0.8, 
-            scrollTrigger: {
-                trigger: item,
-                start: 'top 80%',
-                toggleActions: 'play none none reverse'
-            }
-        }
-    );
-});
+
 
 // Animate skill bars when skills section is in view
 ScrollTrigger.create({
@@ -1028,155 +1013,6 @@ document.getElementById('contactForm').addEventListener('submit', function(e) {
             );
         });
 
-        //--
-        // Certifications Section Horizontal Swipe
-document.addEventListener('DOMContentLoaded', function() {
-  const certificationsViewport = document.getElementById('certificationsViewport');
-  const certificationsScroller = document.getElementById('certificationsScroller');
-  const certificationsIndicatorsContainer = document.getElementById('certificationsIndicators');
-  
-  const certCards = document.querySelectorAll('.cert-card');
-  const cardWidth = certCards[0].offsetWidth + 20; // width + margin
-  const viewportWidth = certificationsViewport.offsetWidth;
-  const totalCards = certCards.length;
-  let currentPosition = 0;
-  let maxPosition = Math.ceil((cardWidth * totalCards - viewportWidth) / cardWidth);
-  let isDragging = false;
-  let startPosition = 0;
-  let currentTranslate = 0;
-  let prevTranslate = 0;
-  let animationID = 0;
-  
-  // Create indicators based on number of certification pages
-  for (let i = 0; i <= maxPosition; i++) {
-    const indicator = document.createElement('div');
-    indicator.classList.add('cert-indicator');
-    if (i === 0) indicator.classList.add('active');
-    indicator.addEventListener('click', () => {
-      slideToPosition(i);
-    });
-    certificationsIndicatorsContainer.appendChild(indicator);
-  }
-  
-  const certificationsIndicators = document.querySelectorAll('.cert-indicator');
-  
-  // Slide to specific position
-  function slideToPosition(position) {
-    currentPosition = position;
-    certificationsScroller.style.transform = `translateX(-${currentPosition * cardWidth}px)`;
-    updateIndicators();
-  }
-  
-  // Update active indicator
-  function updateIndicators() {
-    certificationsIndicators.forEach((indicator, index) => {
-      if (index === currentPosition) {
-        indicator.classList.add('active');
-      } else {
-        indicator.classList.remove('active');
-      }
-    });
-  }
-  
-  // Mouse events for desktop
-  certificationsViewport.addEventListener('mousedown', dragStart);
-  certificationsViewport.addEventListener('mousemove', drag);
-  certificationsViewport.addEventListener('mouseup', dragEnd);
-  certificationsViewport.addEventListener('mouseleave', dragEnd);
-  
-  // Touch events for mobile
-  certificationsViewport.addEventListener('touchstart', dragStart);
-  certificationsViewport.addEventListener('touchmove', drag);
-  certificationsViewport.addEventListener('touchend', dragEnd);
-  
-  // Prevent context menu
-  certificationsViewport.addEventListener('contextmenu', (e) => {
-    e.preventDefault();
-  });
-  
-  function dragStart(e) {
-    if (e.type === 'touchstart') {
-      startPosition = e.touches[0].clientX;
-    } else {
-      startPosition = e.clientX;
-      certificationsViewport.style.cursor = 'grabbing';
-    }
-    
-    isDragging = true;
-    animationID = requestAnimationFrame(animation);
-    certificationsScroller.style.transition = 'none';
-  }
-  
-  function drag(e) {
-    if (!isDragging) return;
-    
-    let currentPositionX = 0;
-    if (e.type === 'touchmove') {
-      currentPositionX = e.touches[0].clientX;
-    } else {
-      currentPositionX = e.clientX;
-    }
-    
-    const currentDrag = currentPositionX - startPosition;
-    currentTranslate = prevTranslate + currentDrag;
-  }
-  
-  function dragEnd() {
-    isDragging = false;
-    cancelAnimationFrame(animationID);
-    certificationsViewport.style.cursor = 'grab';
-    
-    const movedBy = currentTranslate - prevTranslate;
-    
-    if (movedBy < -100 && currentPosition < maxPosition) {
-      // Swipe left - go to next position
-      currentPosition += 1;
-    } else if (movedBy > 100 && currentPosition > 0) {
-      // Swipe right - go to previous position
-      currentPosition -= 1;
-    }
-    
-    slideToPosition(currentPosition);
-    certificationsScroller.style.transition = 'transform 0.5s cubic-bezier(0.23, 1, 0.32, 1)';
-    prevTranslate = currentPosition * -cardWidth;
-    currentTranslate = prevTranslate;
-  }
-  
-  function animation() {
-    certificationsScroller.style.transform = `translateX(${currentTranslate}px)`;
-    if (isDragging) {
-      requestAnimationFrame(animation);
-    }
-  }
-  
-  // Handle window resize
-  window.addEventListener('resize', () => {
-    const newViewportWidth = certificationsViewport.offsetWidth;
-    maxPosition = Math.ceil((cardWidth * totalCards - newViewportWidth) / cardWidth);
-    
-    // Recreate indicators
-    certificationsIndicatorsContainer.innerHTML = '';
-    for (let i = 0; i <= maxPosition; i++) {
-      const indicator = document.createElement('div');
-      indicator.classList.add('cert-indicator');
-      if (i === currentPosition) indicator.classList.add('active');
-      indicator.addEventListener('click', () => {
-        slideToPosition(i);
-      });
-      certificationsIndicatorsContainer.appendChild(indicator);
-    }
-    
-    // Adjust current position if it's now beyond max position
-    if (currentPosition > maxPosition) {
-      currentPosition = maxPosition;
-    }
-    
-    slideToPosition(currentPosition);
-  });
-  
-  // project and certificaion swipe suggestion js 
-  updateIndicators();
-});
 
 const swipeHint = document.querySelector('.swipe-hint');
 let hasSwiped = false;
@@ -1522,6 +1358,8 @@ function initCarousel3D(cfg) {
     // Clicking a side card brings it to the centre; a drag never triggers links
     stage.addEventListener('click', function (e) {
         if (moved > 6) { e.preventDefault(); e.stopPropagation(); moved = 0; return; }
+        const link = e.target.closest('a');
+        if (link && link.getAttribute('href') === '#') { e.preventDefault(); return; }
         const card = e.target.closest('.c3d-card');
         if (card) {
             const i = cards.indexOf(card);
@@ -1558,6 +1396,10 @@ document.addEventListener('DOMContentLoaded', function () {
     initCarousel3D({
         stage: '#internshipScroller', card: '.internship-card',
         dots: '#indicators', prev: '#scrollLeft', next: '#scrollRight'
+    });
+    initCarousel3D({
+        stage: '#certificationsScroller', card: '.cert-card',
+        dots: '#certificationsIndicators', prev: '#certPrev', next: '#certNext'
     });
     initCarousel3D({
         stage: '#projectScroller', card: '.project-card',
