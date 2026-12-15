@@ -66,6 +66,19 @@
 
     <!--story telling of my journey -->
     <section id="journey" class="story-section">
+        <div class="section-decor journey-decor" aria-hidden="true">
+            <span class="decor-orb o1"></span><span class="decor-orb o2"></span><span class="decor-orb o3"></span>
+            <i class="fas fa-route decor-ico" style="--x:4%;--y:8%;--d:0s;--s:3rem"></i>
+            <i class="fas fa-flag-checkered decor-ico" style="--x:92%;--y:12%;--d:-2s;--s:2.6rem"></i>
+            <i class="fas fa-compass decor-ico" style="--x:6%;--y:46%;--d:-4s;--s:2.8rem"></i>
+            <i class="fas fa-mountain decor-ico" style="--x:93%;--y:50%;--d:-1s;--s:2.8rem"></i>
+            <i class="fas fa-map-pin decor-ico" style="--x:5%;--y:84%;--d:-3s;--s:2.4rem"></i>
+            <i class="fas fa-lightbulb decor-ico" style="--x:91%;--y:86%;--d:-5s;--s:2.6rem"></i>
+            <span class="decor-star" style="--x:18%;--y:18%;--d:0s"></span><span class="decor-star" style="--x:78%;--y:24%;--d:-1s;--w:8px"></span>
+            <span class="decor-star" style="--x:12%;--y:62%;--d:-2s"></span><span class="decor-star" style="--x:86%;--y:68%;--d:-0.5s"></span>
+            <span class="decor-star" style="--x:30%;--y:92%;--d:-1.5s;--w:8px"></span><span class="decor-star" style="--x:70%;--y:6%;--d:-2.5s"></span>
+            <span class="decor-star" style="--x:24%;--y:40%;--d:-3s;--w:4px"></span><span class="decor-star" style="--x:74%;--y:78%;--d:-2.2s;--w:4px"></span>
+        </div>
         <div class="story-image"></div>
         <div class="container">
             <h2 class="section-title">My Journey</h2>
@@ -909,6 +922,18 @@
 
     <!-- About Section -->
 <section id="about">
+        <div class="section-decor about-decor" aria-hidden="true">
+            <span class="decor-orb o1"></span><span class="decor-orb o2"></span>
+            <span class="decor-ring r1"></span><span class="decor-ring r2"></span>
+            <i class="fas fa-user-astronaut decor-ico" style="--x:5%;--y:12%;--d:0s;--s:3rem"></i>
+            <i class="fas fa-lightbulb decor-ico" style="--x:92%;--y:14%;--d:-2s;--s:2.6rem"></i>
+            <i class="fas fa-heart decor-ico" style="--x:7%;--y:80%;--d:-4s;--s:2.4rem"></i>
+            <i class="fas fa-code decor-ico" style="--x:90%;--y:78%;--d:-6s;--s:2.8rem"></i>
+            <i class="fas fa-seedling decor-ico" style="--x:48%;--y:92%;--d:-3s;--s:2.2rem"></i>
+            <span class="decor-star" style="--x:20%;--y:22%;--d:0s"></span><span class="decor-star" style="--x:80%;--y:30%;--d:-1s;--w:8px"></span>
+            <span class="decor-star" style="--x:14%;--y:58%;--d:-2s"></span><span class="decor-star" style="--x:88%;--y:60%;--d:-0.5s"></span>
+            <span class="decor-star" style="--x:62%;--y:90%;--d:-1.5s;--w:8px"></span>
+        </div>
     <div class="container">
         <h2 class="section-title">About Me</h2>
         <div class="about-container">
@@ -975,23 +1000,39 @@
                     <input type="hidden" name="_next" value="thank-you.html">
                     <input type="hidden" name="_captcha" value="false">
 
-                    <h3 class="form-title">Send me a message</h3>
-                    <div class="form-group">
-                        <i class="fas fa-user field-ico"></i>
-                        <input type="text" id="name" name="name" placeholder=" " required>
-                        <label for="name">Your Name</label>
+                    <div class="compose-bar">
+                        <span class="compose-dots"><i></i><i></i><i></i></span>
+                        <span class="compose-title"><i class="fas fa-feather-pointed"></i> New Message</span>
+                        <span class="compose-status"><span class="live-dot"></span>Online</span>
                     </div>
-                    <div class="form-group">
-                        <i class="fas fa-envelope field-ico"></i>
-                        <input type="email" id="email" name="email" placeholder=" " required>
-                        <label for="email">Your Email</label>
+
+                    <div class="compose-to">
+                        <img src="my-pic.jpg" alt="Rutuja Kshirsagar">
+                        <div class="to-text"><small>To</small><strong>Rutuja Kshirsagar <i class="fas fa-circle-check"></i></strong></div>
+                        <span class="to-chip"><i class="fas fa-inbox"></i> Portfolio inbox</span>
                     </div>
-                    <div class="form-group">
-                        <i class="fas fa-pen field-ico"></i>
-                        <textarea id="message" name="message" placeholder=" " required></textarea>
-                        <label for="message">Your Message</label>
+
+                    <div class="compose-body">
+                        <div class="form-group">
+                            <i class="fas fa-user field-ico"></i>
+                            <input type="text" id="name" name="name" placeholder=" " required>
+                            <label for="name">Your Name</label>
+                        </div>
+                        <div class="form-group">
+                            <i class="fas fa-envelope field-ico"></i>
+                            <input type="email" id="email" name="email" placeholder=" " required>
+                            <label for="email">Your Email</label>
+                        </div>
+                        <div class="form-group">
+                            <i class="fas fa-pen field-ico"></i>
+                            <textarea id="message" name="message" placeholder=" " required></textarea>
+                            <label for="message">Your Message</label>
+                        </div>
+                        <div class="compose-footer">
+                            <button type="submit" class="btn"><span>Send Message</span> <i class="fas fa-paper-plane"></i></button>
+                            <span class="compose-note"><i class="fas fa-lock"></i> Goes straight to my inbox</span>
+                        </div>
                     </div>
-                    <button type="submit" class="btn"><span>Send Message</span> <i class="fas fa-paper-plane"></i></button>
                 </form>
             </div>
         </div>
@@ -1040,6 +1081,9 @@
     <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
     <script src="script.js"></script>
 </body>
+
+
+</html>
 
 
 </html>
