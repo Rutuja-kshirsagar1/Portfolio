@@ -1,3 +1,8 @@
+/*
+ * Splash Cursor: WebGL fluid simulation that trails the cursor in swirling ink
+ * and bursts into a splash on click / tap.
+ * Based on the open-source WebGL-Fluid-Simulation by Pavel Dobryakov (MIT).
+ */
 (function () {
     'use strict';
 
@@ -1053,7 +1058,7 @@ gsap.utils.toArray('.summary-value').forEach(item => {
         { 
             innerText: item.textContent,
             duration: 2,
-            snap: { innerText: 0.1 },
+            snap: { innerText: 0.01 },
             scrollTrigger: {
                 trigger: item,
                 start: 'top 80%',
@@ -1063,23 +1068,6 @@ gsap.utils.toArray('.summary-value').forEach(item => {
     );
 });
 
-// Animate table rows on scroll
-gsap.utils.toArray('.table-row').forEach((row, i) => {
-    gsap.fromTo(row, 
-        { opacity: 0, x: -50 },
-        { 
-            opacity: 1, 
-            x: 0, 
-            duration: 0.5, 
-            delay: i * 0.1,
-            scrollTrigger: {
-                trigger: row,
-                start: 'top 90%',
-                toggleActions: 'play none none reverse'
-            }
-        }
-    );
-});
 
 /* ===== AI Chatbot Widget ===== */
 document.addEventListener('DOMContentLoaded', function () {
@@ -1439,4 +1427,93 @@ document.addEventListener('DOMContentLoaded', function () {
             });
         });
     }
+});
+
+
+/* ===== Navigation: sliding indicator, scroll-spy, progress line ===== */
+document.addEventListener('DOMContentLoaded', function () {
+    const header = document.querySelector('header');
+    if (!header) return;
+    const nav = header.querySelector('nav');
+    const list = header.querySelector('.nav-links');
+    if (!nav || !list) return;
+
+    const links = Array.from(list.querySelectorAll('a'));
+    list.querySelectorAll('li').forEach(function (li, i) { li.style.setProperty('--n', i); });
+
+    const indicator = document.createElement('span');
+    indicator.className = 'nav-indicator';
+    list.insertBefore(indicator, list.firstChild);
+
+    const progress = document.createElement('span');
+    progress.className = 'nav-progress';
+    progress.innerHTML = '<i></i>';
+    nav.appendChild(progress);
+
+    const targets = links
+        .filter(function (a) { const h = a.getAttribute('href'); return h && h.length > 1 && h.charAt(0) === '#'; })
+        .map(function (a) { return { a: a, el: document.querySelector(a.getAttribute('href')) }; })
+        .filter(function (t) { return t.el; });
+
+    let active = null;
+
+    function moveTo(a) {
+        if (!a) return;
+        const lr = a.getBoundingClientRect();
+        const pr = list.getBoundingClientRect();
+        const first = !indicator.classList.contains('show');
+        if (first) indicator.style.transition = 'none';
+        indicator.style.width = lr.width + 'px';
+        indicator.style.transform = 'translate(' + (lr.left - pr.left) + 'px, -50%)';
+        indicator.classList.add('show');
+        if (first) { void indicator.offsetWidth; indicator.style.transition = ''; }
+        links.forEach(function (l) { l.classList.toggle('is-lit', l === a); });
+    }
+    function clearLit() {
+        indicator.classList.remove('show');
+        links.forEach(function (l) { l.classList.remove('is-lit'); });
+    }
+    function setActive(a) {
+        active = a;
+        links.forEach(function (l) { l.classList.toggle('active', l === a); });
+        if (a) moveTo(a); else clearLit();
+    }
+
+    targets.forEach(function (t) { t.a.addEventListener('mouseenter', function () { moveTo(t.a); }); });
+    list.addEventListener('mouseleave', function () { if (active) moveTo(active); else clearLit(); });
+
+    function update() {
+        const y = window.scrollY;
+        const probe = y + window.innerHeight * 0.35;
+        let cur = null;
+        targets.forEach(function (t) {
+            const top = t.el.getBoundingClientRect().top + y;
+            if (top <= probe) cur = t.a;
+        });
+        if (cur !== active) setActive(cur);
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        progress.style.setProperty('--p', (max > 0 ? (y / max) * 100 : 0).toFixed(1) + '%');
+        header.classList.toggle('is-compact', y > 40);
+    }
+
+    let ticking = false;
+    window.addEventListener('scroll', function () {
+        if (!ticking) { ticking = true; requestAnimationFrame(function () { ticking = false; update(); }); }
+    }, { passive: true });
+    window.addEventListener('resize', function () { if (active) moveTo(active); });
+    window.addEventListener('load', function () { if (active) moveTo(active); });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { if (active) moveTo(active); });
+    update();
+});
+
+/* ===== Academic section: reveal + ring/bar animation ===== */
+document.addEventListener('DOMContentLoaded', function () {
+    const box = document.querySelector('#academic-scores .academic-container');
+    if (!box) return;
+    box.classList.add('js-acad');
+    if (!('IntersectionObserver' in window)) { box.classList.add('in-view'); return; }
+    const io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) { if (en.isIntersecting) { box.classList.add('in-view'); io.disconnect(); } });
+    }, { threshold: 0.15 });
+    io.observe(box);
 });
