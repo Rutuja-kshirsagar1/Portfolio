@@ -1983,3 +1983,530 @@ body.scrolled .floating-btn {
     #journey::before, #journey::after, .timeline-rocket.done i, #journey .timeline-item.reached .timeline-node::after { animation: none; }
     #journey .timeline-content { transform: none !important; }
 }
+
+
+/* =====================================================================
+   SKILLS: glass cards with gradient borders, chips and 3D tilt
+   ===================================================================== */
+@property --ang { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+
+#skills {
+    position: relative;
+    overflow: hidden;
+    background:
+        radial-gradient(circle at 8% 15%, rgba(37, 99, 235, 0.12), transparent 38%),
+        radial-gradient(circle at 92% 85%, rgba(124, 58, 237, 0.12), transparent 40%),
+        linear-gradient(180deg, #ffffff 0%, #eef2ff 100%);
+}
+#skills::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(rgba(37, 99, 235, 0.18) 1.2px, transparent 1.2px);
+    background-size: 26px 26px;
+    -webkit-mask-image: radial-gradient(ellipse at center, #000 25%, transparent 75%);
+    mask-image: radial-gradient(ellipse at center, #000 25%, transparent 75%);
+    pointer-events: none;
+}
+#skills .container { position: relative; z-index: 1; }
+#skills .skills-grid { gap: 30px; counter-reset: sk; }
+
+#skills .skill-category {
+    --accent: #2563eb;
+    --accent2: #06b6d4;
+    counter-increment: sk;
+    position: relative;
+    padding: 30px 26px 28px;
+    border-radius: 24px;
+    background:
+        radial-gradient(circle at var(--gx, 50%) var(--gy, 0%), rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.72) 60%),
+        rgba(255, 255, 255, 0.75);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    box-shadow: 0 18px 45px rgba(30, 41, 59, 0.09);
+    overflow: hidden;
+    transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(var(--ty, 0px));
+    transition: transform 0.15s ease-out, box-shadow 0.35s ease;
+}
+#skills .skill-category:nth-child(2) { --accent: #7c3aed; --accent2: #2563eb; }
+#skills .skill-category:nth-child(3) { --accent: #06b6d4; --accent2: #10b981; }
+#skills .skill-category:hover {
+    --ty: -8px;
+    box-shadow: 0 28px 60px rgba(37, 99, 235, 0.2);
+    border-color: transparent;
+}
+/* animated gradient border */
+#skills .skill-category::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    padding: 2px;
+    border-radius: inherit;
+    background: conic-gradient(from var(--ang), var(--accent), var(--accent2), #ffffff 40%, var(--accent));
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    pointer-events: none;
+}
+#skills .skill-category:hover::before { opacity: 1; animation: borderSpin 3.5s linear infinite; }
+@keyframes borderSpin { to { --ang: 360deg; } }
+/* big faded number */
+#skills .skill-category::after {
+    content: counter(sk, decimal-leading-zero);
+    position: absolute;
+    top: 6px;
+    right: 18px;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 3.6rem;
+    font-weight: 800;
+    line-height: 1;
+    color: var(--accent);
+    opacity: 0.08;
+    pointer-events: none;
+}
+#skills .skill-category h3 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1rem;
+    color: var(--dark);
+    margin-bottom: 1.4rem;
+    gap: 14px;
+}
+#skills .skill-category h3 i {
+    width: 48px;
+    height: 48px;
+    display: inline-grid;
+    place-items: center;
+    flex-shrink: 0;
+    border-radius: 15px;
+    font-size: 1.15rem;
+    color: #fff;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    box-shadow: 0 10px 22px rgba(37, 99, 235, 0.3);
+    transform: rotate(-6deg);
+    transition: transform 0.35s ease;
+}
+#skills .skill-category:hover h3 i { transform: rotate(6deg) scale(1.1); }
+#skills .skill-items { display: flex; flex-wrap: wrap; gap: 10px; }
+#skills .skill-items li {
+    padding: 8px 16px;
+    border: 1px solid rgba(148, 163, 184, 0.35);
+    border-radius: 999px;
+    background: #ffffff;
+    color: #334155;
+    font-size: 0.88rem;
+    font-weight: 600;
+    box-shadow: 0 3px 10px rgba(15, 23, 42, 0.05);
+    transition: transform 0.25s ease, background 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
+    cursor: default;
+}
+#skills .skill-items li:before { display: none; }
+#skills .skill-items li:last-child { border-bottom: 1px solid rgba(148, 163, 184, 0.35); }
+#skills .skill-items li:hover {
+    transform: translateY(-4px) scale(1.05);
+    color: #fff;
+    border-color: transparent;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    box-shadow: 0 10px 20px rgba(37, 99, 235, 0.3);
+}
+/* reveal on scroll (only when JS is running) */
+#skills.js-skills .skill-category {
+    opacity: 0;
+    translate: 0 50px;
+    transition: opacity 0.8s ease calc(var(--i, 0) * 0.14s), translate 0.8s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--i, 0) * 0.14s), transform 0.15s ease-out, box-shadow 0.35s ease;
+}
+#skills.js-skills .skill-category.in-view { opacity: 1; translate: 0 0; }
+#skills.js-skills .skill-category.in-view .skill-items li { animation: chipPop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) backwards; }
+#skills .skill-items li:nth-child(1) { animation-delay: 0.30s; }
+#skills .skill-items li:nth-child(2) { animation-delay: 0.38s; }
+#skills .skill-items li:nth-child(3) { animation-delay: 0.46s; }
+#skills .skill-items li:nth-child(4) { animation-delay: 0.54s; }
+#skills .skill-items li:nth-child(5) { animation-delay: 0.62s; }
+@keyframes chipPop { from { opacity: 0; transform: scale(0.6) translateY(10px); } }
+
+/* =====================================================================
+   Shared: floating background decorations
+   ===================================================================== */
+.section-decor { position: absolute; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+.decor-orb { position: absolute; border-radius: 50%; filter: blur(70px); opacity: 0.5; animation: orbFloat 14s ease-in-out infinite; }
+.decor-orb.o1 { width: 340px; height: 340px; left: -90px; top: 8%; background: #2563eb; }
+.decor-orb.o2 { width: 300px; height: 300px; right: -70px; top: 42%; background: #7c3aed; animation-delay: -4s; }
+.decor-orb.o3 { width: 240px; height: 240px; left: 42%; bottom: -90px; background: #06b6d4; animation-delay: -8s; }
+@keyframes orbFloat { 50% { transform: translate(30px, -40px) scale(1.15); } }
+.decor-sym {
+    position: absolute;
+    left: var(--x);
+    top: var(--y);
+    font-family: 'Orbitron', monospace;
+    font-size: 1.7rem;
+    font-weight: 700;
+    color: rgba(148, 163, 184, 0.25);
+    animation: symFloat 9s ease-in-out infinite;
+    animation-delay: var(--d, 0s);
+}
+@keyframes symFloat { 50% { transform: translateY(-24px) rotate(8deg); } }
+
+/* =====================================================================
+   INTERNSHIPS + PROJECTS: dark stage with 3D coverflow carousel
+   ===================================================================== */
+#internships, #projects {
+    position: relative;
+    overflow: hidden;
+    padding: 100px 0 90px;
+    color: #e2e8f0;
+}
+#internships {
+    background:
+        radial-gradient(1000px 520px at 12% 0%, rgba(37, 99, 235, 0.32), transparent 60%),
+        radial-gradient(900px 520px at 92% 100%, rgba(124, 58, 237, 0.3), transparent 60%),
+        linear-gradient(180deg, #0a0f24 0%, #111a3d 55%, #0a0f24 100%);
+}
+#projects {
+    background:
+        radial-gradient(900px 500px at 88% 0%, rgba(168, 85, 247, 0.28), transparent 60%),
+        radial-gradient(900px 520px at 8% 100%, rgba(6, 182, 212, 0.22), transparent 60%),
+        linear-gradient(180deg, #0d0a22 0%, #1a1245 55%, #0d0a22 100%);
+}
+/* dotted pattern over Internships */
+#internships::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(rgba(148, 163, 184, 0.28) 1.2px, transparent 1.2px);
+    background-size: 28px 28px;
+    -webkit-mask-image: radial-gradient(ellipse at center, #000 20%, transparent 78%);
+    mask-image: radial-gradient(ellipse at center, #000 20%, transparent 78%);
+    pointer-events: none;
+}
+/* moving perspective grid floor under Projects */
+.decor-grid {
+    position: absolute;
+    left: -30%;
+    right: -30%;
+    bottom: -4%;
+    height: 58%;
+    background-image:
+        linear-gradient(rgba(167, 139, 250, 0.4) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(167, 139, 250, 0.4) 1px, transparent 1px);
+    background-size: 64px 64px;
+    transform: perspective(520px) rotateX(62deg);
+    transform-origin: center bottom;
+    -webkit-mask-image: linear-gradient(to top, #000 8%, transparent 85%);
+    mask-image: linear-gradient(to top, #000 8%, transparent 85%);
+    animation: gridMove 5s linear infinite;
+}
+@keyframes gridMove { to { background-position: 0 64px; } }
+#projects .decor-sym { color: rgba(196, 181, 253, 0.22); }
+
+#internships .section-title, #projects .section-title {
+    position: relative;
+    z-index: 2;
+    background: linear-gradient(135deg, #ffffff 20%, #93c5fd 55%, #c4b5fd);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+#internships .internships-container, #projects .projects-container { position: relative; z-index: 2; }
+#projects .projects-viewport { overflow: visible; cursor: default; border-radius: 0; }
+
+/* ---- stage ---- */
+.c3d-stage {
+    --card-w: 340px;
+    position: relative;
+    display: block;
+    height: var(--c3d-h, 520px);
+    perspective: 1500px;
+    perspective-origin: 50% 45%;
+    overflow: visible;
+    padding: 0;
+    gap: 0;
+    scroll-snap-type: none;
+    touch-action: pan-y;
+    cursor: grab;
+    user-select: none;
+    -webkit-user-select: none;
+    counter-reset: c3d;
+    outline: none;
+}
+#internships .internships-scroller.c3d-stage, #projects .projects-scroller.c3d-stage {
+    display: block;
+    overflow: visible;
+    transform: none;
+    transition: none;
+    padding: 0;
+}
+.c3d-stage.dragging { cursor: grabbing; }
+.c3d-stage:focus-visible { box-shadow: 0 0 0 3px rgba(147, 197, 253, 0.5); border-radius: 20px; }
+
+#internships .internship-card.c3d-card,
+#projects .project-card.c3d-card {
+    counter-increment: c3d;
+    position: absolute;
+    top: 20px;
+    left: 50%;
+    width: var(--card-w);
+    min-width: 0;
+    margin: 0 0 0 calc(var(--card-w) / -2);
+    flex: none;
+    border-radius: 24px;
+    overflow: hidden;
+    will-change: transform, opacity;
+    backface-visibility: hidden;
+    transition: box-shadow 0.4s ease, border-color 0.4s ease;
+}
+/* dim cards that are off-centre */
+.c3d-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: #050816;
+    opacity: var(--dim, 0);
+    pointer-events: none;
+    border-radius: inherit;
+    z-index: 5;
+}
+
+/* ---- Internship card: frosted glass, dotted header ---- */
+#internships .internship-card.c3d-card {
+    background: linear-gradient(160deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.04));
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(16px);
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+#internships .internship-card.c3d-card.is-active {
+    border-color: rgba(103, 232, 249, 0.6);
+    box-shadow: 0 30px 80px rgba(37, 99, 235, 0.5), 0 0 0 1px rgba(103, 232, 249, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+#internships .internship-img {
+    height: 150px;
+    background:
+        radial-gradient(circle at 18% 22%, #22d3ee, transparent 52%),
+        radial-gradient(circle at 88% 82%, #a855f7, transparent 55%),
+        linear-gradient(135deg, #2563eb, #4f46e5);
+}
+#internships .internship-img::before {
+    background-image: radial-gradient(rgba(255, 255, 255, 0.45) 1.3px, transparent 1.3px);
+    background-size: 18px 18px;
+    background-color: transparent;
+    opacity: 0.55;
+}
+#internships .internship-img::after {
+    content: '';
+    position: absolute;
+    width: 128px;
+    height: 128px;
+    border-radius: 50%;
+    border: 2px dashed rgba(255, 255, 255, 0.4);
+    animation: spinSlow 18s linear infinite;
+}
+#internships .internship-img i {
+    position: relative;
+    z-index: 2;
+    width: 74px;
+    height: 74px;
+    display: grid;
+    place-items: center;
+    border-radius: 22px;
+    font-size: 1.9rem;
+    background: rgba(255, 255, 255, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
+    transform: rotate(-8deg);
+}
+#internships .internship-content { position: relative; padding: 22px 22px 24px; }
+#internships .internship-content::before {
+    content: counter(c3d, decimal-leading-zero);
+    position: absolute;
+    top: 8px;
+    right: 18px;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 3.2rem;
+    font-weight: 800;
+    line-height: 1;
+    color: rgba(255, 255, 255, 0.07);
+}
+#internships .internship-date {
+    padding: 4px 12px;
+    font-size: 0.74rem;
+    font-weight: 600;
+    margin-bottom: 12px;
+    background: rgba(34, 211, 238, 0.15);
+    border: 1px solid rgba(34, 211, 238, 0.4);
+    color: #67e8f9;
+    text-transform: capitalize;
+}
+#internships .internship-content h3 {
+    color: #ffffff;
+    font-size: 1.05rem;
+    line-height: 1.35;
+    margin-bottom: 6px;
+    text-transform: capitalize;
+}
+.role-line { color: #a5b4fc; font-size: 0.9rem; font-weight: 600; margin-bottom: 18px; }
+#internships .internship-content .btn {
+    padding: 9px 18px !important;
+    font-size: 0.82rem !important;
+    border-radius: 999px;
+    margin: 0 8px 8px 0;
+    display: inline-block;
+}
+#internships .internship-content div[style] { flex-wrap: wrap; }
+
+/* ---- Project card: neon border, hex icon, grid header ---- */
+#projects .project-card.c3d-card {
+    background: linear-gradient(160deg, rgba(38, 30, 94, 0.92), rgba(14, 11, 38, 0.96));
+    border: 1px solid rgba(167, 139, 250, 0.35);
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.55), 0 0 40px rgba(124, 58, 237, 0.15);
+}
+#projects .project-card.c3d-card.is-active {
+    border-color: rgba(196, 181, 253, 0.85);
+    box-shadow: 0 30px 80px rgba(124, 58, 237, 0.55), 0 0 60px rgba(168, 85, 247, 0.3);
+}
+#projects .project-img {
+    height: 160px;
+    background:
+        radial-gradient(circle at 80% 20%, rgba(34, 211, 238, 0.7), transparent 50%),
+        linear-gradient(135deg, #7c3aed, #2563eb 70%);
+}
+#projects .project-img::before {
+    background-color: transparent;
+    background-image:
+        linear-gradient(rgba(255, 255, 255, 0.18) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.18) 1px, transparent 1px);
+    background-size: 26px 26px;
+}
+#projects .project-img::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 46px;
+    background: linear-gradient(to bottom, transparent, rgba(255, 255, 255, 0.22), transparent);
+    animation: scanLine 3.2s ease-in-out infinite;
+}
+@keyframes scanLine { 0% { top: -46px; } 100% { top: 160px; } }
+#projects .project-img i {
+    position: relative;
+    z-index: 2;
+    width: 88px;
+    height: 88px;
+    display: grid;
+    place-items: center;
+    font-size: 2rem;
+    background: rgba(255, 255, 255, 0.22);
+    clip-path: polygon(25% 5%, 75% 5%, 100% 50%, 75% 95%, 25% 95%, 0 50%);
+    filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.35));
+}
+#projects .project-content { position: relative; padding: 22px 22px 24px; }
+#projects .project-content::before {
+    content: counter(c3d, decimal-leading-zero);
+    position: absolute;
+    top: 8px;
+    right: 18px;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 3.2rem;
+    font-weight: 800;
+    line-height: 1;
+    color: rgba(255, 255, 255, 0.07);
+}
+#projects .project-content h3 { color: #ffffff; font-size: 1.05rem; line-height: 1.35; margin-bottom: 6px; text-transform: capitalize; }
+#projects .project-tech { margin: 10px 0 20px; }
+#projects .tech-tag {
+    background: rgba(167, 139, 250, 0.16);
+    border: 1px solid rgba(167, 139, 250, 0.4);
+    color: #ddd6fe;
+    font-weight: 600;
+}
+#projects .project-links { margin-top: 0; gap: 10px; flex-wrap: wrap; }
+#projects .project-links a {
+    padding: 9px 18px;
+    border-radius: 999px;
+    font-size: 0.84rem;
+    background: linear-gradient(135deg, #7c3aed, #2563eb);
+    color: #fff;
+    border: 1px solid transparent;
+    box-shadow: 0 8px 20px rgba(124, 58, 237, 0.4);
+}
+#projects .project-links a:hover { background: linear-gradient(135deg, #8b5cf6, #3b82f6); transform: translateY(-3px); }
+#projects .project-links a.outline { background: transparent; color: #ddd6fe; border-color: rgba(196, 181, 253, 0.6); box-shadow: none; }
+#projects .project-links a.outline:hover { background: rgba(196, 181, 253, 0.2); color: #fff; }
+
+/* ---- Controls, dots, hint ---- */
+#internships .scroll-controls, #projects .scroll-controls { margin-top: 26px; }
+#internships .scroll-btn, #projects .scroll-btn {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+}
+#internships .scroll-btn:hover, #projects .scroll-btn:hover { background: linear-gradient(135deg, #2563eb, #7c3aed); transform: translateY(-3px) scale(1.08); }
+.c3d-dot {
+    width: 10px;
+    height: 10px;
+    padding: 0;
+    border: none;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.3);
+    cursor: pointer;
+    transition: width 0.35s ease, background 0.35s ease;
+}
+.c3d-dot.active { width: 34px; background: linear-gradient(90deg, #22d3ee, #a855f7); }
+#projects .swipe-hint { display: flex !important; color: #a5b4fc; animation: none; opacity: 0.85; }
+#projects .project-indicators, #internships .internship-indicators { display: flex; justify-content: center; gap: 10px; margin-top: 22px; }
+
+@media (max-width: 600px) {
+    .c3d-stage { --card-w: min(78vw, 310px); }
+    #internships, #projects { padding: 80px 0 70px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .decor-orb, .decor-sym, .decor-grid, .decor-ico, .decor-ring,
+    #internships .internship-img::after, #projects .project-img::after { animation: none; }
+}
+
+/* =====================================================================
+   ACADEMIC: notebook-paper background with floating study icons
+   ===================================================================== */
+#academic-scores {
+    position: relative;
+    overflow: hidden;
+    background:
+        radial-gradient(circle at 10% 15%, rgba(37, 99, 235, 0.14), transparent 40%),
+        radial-gradient(circle at 90% 85%, rgba(124, 58, 237, 0.14), transparent 42%),
+        linear-gradient(180deg, #f8fafc 0%, #eef2ff 100%);
+}
+#academic-scores::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(rgba(37, 99, 235, 0.07) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(37, 99, 235, 0.07) 1px, transparent 1px);
+    background-size: 38px 38px;
+    -webkit-mask-image: radial-gradient(ellipse at center, #000 30%, transparent 80%);
+    mask-image: radial-gradient(ellipse at center, #000 30%, transparent 80%);
+    pointer-events: none;
+}
+#academic-scores .container { position: relative; z-index: 1; }
+.academic-decor .decor-orb { opacity: 0.22; }
+.decor-ico {
+    position: absolute;
+    left: var(--x);
+    top: var(--y);
+    font-size: var(--s, 2.4rem);
+    background: linear-gradient(135deg, #2563eb, #7c3aed);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    opacity: 0.22;
+    animation: symFloat 10s ease-in-out infinite;
+    animation-delay: var(--d, 0s);
+}
+.decor-ring { position: absolute; border-radius: 50%; border: 2px dashed rgba(37, 99, 235, 0.22); animation: spinSlow 50s linear infinite; }
+.decor-ring.r1 { width: 360px; height: 360px; left: -130px; top: 30%; }
+.decor-ring.r2 { width: 440px; height: 440px; right: -170px; top: -90px; border-color: rgba(124, 58, 237, 0.22); animation-direction: reverse; }
