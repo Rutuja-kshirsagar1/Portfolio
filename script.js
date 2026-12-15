@@ -955,12 +955,13 @@ function animateSkillBars() {
 gsap.registerPlugin(ScrollTrigger);
 
 // Animate elements on scroll
-gsap.utils.toArray('.skill-category, .cert-card, .project-card').forEach(item => {
+gsap.utils.toArray('.cert-card').forEach(item => {
     gsap.fromTo(item, 
         { opacity: 0, y: 50 },
         { 
             opacity: 1, 
             y: 0, 
+            clearProps: 'transform',
             duration: 0.8, 
             scrollTrigger: {
                 trigger: item,
@@ -1025,236 +1026,6 @@ document.getElementById('contactForm').addEventListener('submit', function(e) {
                     }
                 }
             );
-        });
-
-        // internship section
-
-document.addEventListener('DOMContentLoaded', function() {
-            const scroller = document.getElementById('internshipScroller');
-            const scrollLeftBtn = document.getElementById('scrollLeft');
-            const scrollRightBtn = document.getElementById('scrollRight');
-            const indicatorsContainer = document.getElementById('indicators');
-            
-            // Create indicators based on number of internship cards
-            const cards = document.querySelectorAll('.internship-card');
-            cards.forEach((_, index) => {
-                const indicator = document.createElement('div');
-                indicator.classList.add('indicator');
-                if (index === 0) indicator.classList.add('active');
-                indicator.addEventListener('click', () => {
-                    scrollToCard(index);
-                });
-                indicatorsContainer.appendChild(indicator);
-            });
-            
-            const indicators = document.querySelectorAll('.indicator');
-            
-            // Scroll to specific card
-            function scrollToCard(index) {
-                const card = cards[index];
-                const scrollPosition = card.offsetLeft - scroller.offsetLeft;
-                scroller.scrollTo({
-                    left: scrollPosition,
-                    behavior: 'smooth'
-                });
-                updateIndicators(index);
-            }
-            
-            // Update active indicator
-            function updateIndicators(activeIndex) {
-                indicators.forEach((indicator, index) => {
-                    if (index === activeIndex) {
-                        indicator.classList.add('active');
-                    } else {
-                        indicator.classList.remove('active');
-                    }
-                });
-            }
-            
-            // Scroll left button
-            scrollLeftBtn.addEventListener('click', () => {
-                scroller.scrollBy({
-                    left: -scroller.offsetWidth * 0.8,
-                    behavior: 'smooth'
-                });
-            });
-            
-            // Scroll right button
-            scrollRightBtn.addEventListener('click', () => {
-                scroller.scrollBy({
-                    left: scroller.offsetWidth * 0.8,
-                    behavior: 'smooth'
-                });
-            });
-            
-            // Update indicators on scroll
-            scroller.addEventListener('scroll', () => {
-                const scrollPosition = scroller.scrollLeft;
-                let activeIndex = 0;
-                let minDistance = Infinity;
-                
-                cards.forEach((card, index) => {
-                    const cardPosition = card.offsetLeft - scroller.offsetLeft;
-                    const distance = Math.abs(cardPosition - scrollPosition);
-                    
-                    if (distance < minDistance) {
-                        minDistance = distance;
-                        activeIndex = index;
-                    }
-                });
-                
-                updateIndicators(activeIndex);
-            });
-            
-        });
-//project section 
-
- document.addEventListener('DOMContentLoaded', function() {
-            const projectsViewport = document.getElementById('projectsViewport');
-            const projectsScroller = document.getElementById('projectScroller');
-            const projectsIndicatorsContainer = document.getElementById('projectsIndicators');
-            
-            const projectCards = document.querySelectorAll('.project-card');
-            const cardWidth = projectCards[0].offsetWidth + 20; // width + margin
-            const viewportWidth = projectsViewport.offsetWidth;
-            const totalCards = projectCards.length;
-            let currentPosition = 0;
-            let maxPosition = Math.ceil((cardWidth * totalCards - viewportWidth) / cardWidth);
-            let isDragging = false;
-            let startPosition = 0;
-            let currentTranslate = 0;
-            let prevTranslate = 0;
-            let animationID = 0;
-            
-            // Create indicators based on number of project pages
-            for (let i = 0; i <= maxPosition; i++) {
-                const indicator = document.createElement('div');
-                indicator.classList.add('indicator');
-                if (i === 0) indicator.classList.add('active');
-                indicator.addEventListener('click', () => {
-                    slideToPosition(i);
-                });
-                projectsIndicatorsContainer.appendChild(indicator);
-            }
-            
-            const projectsIndicators = document.querySelectorAll('.indicator');
-            
-            // Slide to specific position
-            function slideToPosition(position) {
-                currentPosition = position;
-                projectsScroller.style.transform = `translateX(-${currentPosition * cardWidth}px)`;
-                updateIndicators();
-            }
-            
-            // Update active indicator
-            function updateIndicators() {
-                projectsIndicators.forEach((indicator, index) => {
-                    if (index === currentPosition) {
-                        indicator.classList.add('active');
-                    } else {
-                        indicator.classList.remove('active');
-                    }
-                });
-            }
-            
-            // Mouse events for desktop
-            projectsViewport.addEventListener('mousedown', dragStart);
-            projectsViewport.addEventListener('mousemove', drag);
-            projectsViewport.addEventListener('mouseup', dragEnd);
-            projectsViewport.addEventListener('mouseleave', dragEnd);
-            
-            // Touch events for mobile
-            projectsViewport.addEventListener('touchstart', dragStart);
-            projectsViewport.addEventListener('touchmove', drag);
-            projectsViewport.addEventListener('touchend', dragEnd);
-            
-            // Prevent context menu
-            projectsViewport.addEventListener('contextmenu', (e) => {
-                e.preventDefault();
-            });
-            
-            function dragStart(e) {
-                if (e.type === 'touchstart') {
-                    startPosition = e.touches[0].clientX;
-                } else {
-                    startPosition = e.clientX;
-                    projectsViewport.style.cursor = 'grabbing';
-                }
-                
-                isDragging = true;
-                animationID = requestAnimationFrame(animation);
-                projectsScroller.style.transition = 'none';
-            }
-            
-            function drag(e) {
-                if (!isDragging) return;
-                
-                let currentPositionX = 0;
-                if (e.type === 'touchmove') {
-                    currentPositionX = e.touches[0].clientX;
-                } else {
-                    currentPositionX = e.clientX;
-                }
-                
-                const currentDrag = currentPositionX - startPosition;
-                currentTranslate = prevTranslate + currentDrag;
-            }
-            
-            function dragEnd() {
-                isDragging = false;
-                cancelAnimationFrame(animationID);
-                projectsViewport.style.cursor = 'grab';
-                
-                const movedBy = currentTranslate - prevTranslate;
-                
-                if (movedBy < -100 && currentPosition < maxPosition) {
-                    // Swipe left - go to next position
-                    currentPosition += 1;
-                } else if (movedBy > 100 && currentPosition > 0) {
-                    // Swipe right - go to previous position
-                    currentPosition -= 1;
-                }
-                
-                slideToPosition(currentPosition);
-                projectsScroller.style.transition = 'transform 0.5s cubic-bezier(0.23, 1, 0.32, 1)';
-                prevTranslate = currentPosition * -cardWidth;
-                currentTranslate = prevTranslate;
-            }
-            
-            function animation() {
-                projectsScroller.style.transform = `translateX(${currentTranslate}px)`;
-                if (isDragging) {
-                    requestAnimationFrame(animation);
-                }
-            }
-            
-            // Handle window resize
-            window.addEventListener('resize', () => {
-                const newViewportWidth = projectsViewport.offsetWidth;
-                maxPosition = Math.ceil((cardWidth * totalCards - newViewportWidth) / cardWidth);
-                
-                // Recreate indicators
-                projectsIndicatorsContainer.innerHTML = '';
-                for (let i = 0; i <= maxPosition; i++) {
-                    const indicator = document.createElement('div');
-                    indicator.classList.add('indicator');
-                    if (i === currentPosition) indicator.classList.add('active');
-                    indicator.addEventListener('click', () => {
-                        slideToPosition(i);
-                    });
-                    projectsIndicatorsContainer.appendChild(indicator);
-                }
-                
-                // Adjust current position if it's now beyond max position
-                if (currentPosition > maxPosition) {
-                    currentPosition = maxPosition;
-                }
-                
-                slideToPosition(currentPosition);
-            });
-            
-            // Initialize
-            updateIndicators();
         });
 
         //--
@@ -1635,6 +1406,194 @@ document.addEventListener('DOMContentLoaded', function () {
                 card.style.setProperty('--ry', '0deg');
                 card.style.setProperty('--gx', '50%');
                 card.style.setProperty('--gy', '0%');
+            });
+        });
+    }
+});
+
+
+/* ===== 3D carousels (Internships + Projects) and Skills cards ===== */
+function initCarousel3D(cfg) {
+    const stage = document.querySelector(cfg.stage);
+    if (!stage) return;
+    const cards = Array.from(stage.querySelectorAll(cfg.card));
+    const n = cards.length;
+    if (!n) return;
+
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    stage.classList.add('c3d-stage');
+    stage.setAttribute('tabindex', '0');
+    stage.setAttribute('role', 'region');
+    stage.setAttribute('aria-roledescription', 'carousel');
+    cards.forEach(function (c) { c.classList.add('c3d-card'); });
+
+    const dotsEl = cfg.dots ? document.querySelector(cfg.dots) : null;
+    const prevBtn = cfg.prev ? document.querySelector(cfg.prev) : null;
+    const nextBtn = cfg.next ? document.querySelector(cfg.next) : null;
+    const dots = [];
+    if (dotsEl) {
+        dotsEl.innerHTML = '';
+        cards.forEach(function (_, i) {
+            const b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'c3d-dot';
+            b.setAttribute('aria-label', 'Go to card ' + (i + 1));
+            b.addEventListener('click', function () { goTo(i); });
+            dotsEl.appendChild(b);
+            dots.push(b);
+        });
+    }
+
+    let pos = 0, target = 0, raf = null, last = 0;
+    let dragging = false, sx = 0, st = 0, moved = 0, lastX = 0, lastT = 0, vel = 0;
+    const clamp = function (v, a, b) { return Math.max(a, Math.min(b, v)); };
+
+    function render() {
+        const w = cards[0].offsetWidth || 320;
+        let active = 0, best = Infinity;
+        cards.forEach(function (card, i) {
+            const d = i - pos, ad = Math.abs(d), sign = d < 0 ? -1 : 1;
+            const tx = sign * (w * 0.74 * Math.min(ad, 1) + w * 0.34 * Math.max(ad - 1, 0));
+            const tz = -(Math.min(ad, 1) * 130 + Math.max(Math.min(ad, 2) - 1, 0) * 110);
+            const ry = -sign * Math.min(ad, 1) * 46;
+            const sc = 1 - Math.min(ad, 2) * 0.05;
+            const op = clamp(1.3 - ad * 0.42, 0, 1);
+            card.style.transform = 'translate3d(' + tx.toFixed(1) + 'px,0,' + tz.toFixed(1) + 'px) rotateY(' + ry.toFixed(2) + 'deg) scale(' + sc.toFixed(3) + ')';
+            card.style.opacity = op.toFixed(3);
+            card.style.zIndex = String(100 - Math.round(ad * 10));
+            card.style.visibility = op < 0.02 ? 'hidden' : 'visible';
+            card.style.setProperty('--dim', (Math.min(ad, 1) * 0.5).toFixed(3));
+            if (ad < best) { best = ad; active = i; }
+        });
+        cards.forEach(function (c, i) { c.classList.toggle('is-active', i === active); });
+        dots.forEach(function (d, i) { d.classList.toggle('active', i === active); });
+    }
+
+    function tick(ts) {
+        const dt = Math.min(0.05, (ts - last) / 1000 || 0.016);
+        last = ts;
+        const k = reduce ? 1 : 1 - Math.exp(-dt * 8);
+        pos += (target - pos) * k;
+        if (Math.abs(target - pos) < 0.0006) pos = target;
+        render();
+        if (pos !== target || dragging) raf = requestAnimationFrame(tick); else raf = null;
+    }
+    function kick() { if (!raf) { last = performance.now(); raf = requestAnimationFrame(tick); } }
+    function goTo(i) { target = clamp(i, 0, n - 1); kick(); }
+    function current() { return clamp(Math.round(target), 0, n - 1); }
+
+    function setHeight() {
+        const h = Math.max.apply(null, cards.map(function (c) { return c.offsetHeight; }));
+        stage.style.setProperty('--c3d-h', (h + 50) + 'px');
+        render();
+    }
+
+    // Drag / swipe (mouse, touch, pen)
+    stage.addEventListener('pointerdown', function (e) {
+        if (e.pointerType === 'mouse' && e.button !== 0) return;
+        dragging = true; moved = 0; vel = 0;
+        sx = lastX = e.clientX; st = target; lastT = performance.now();
+        stage.classList.add('dragging');
+        kick();
+    });
+    window.addEventListener('pointermove', function (e) {
+        if (!dragging) return;
+        const dx = e.clientX - sx;
+        moved = Math.max(moved, Math.abs(dx));
+        const spacing = (cards[0].offsetWidth || 320) * 0.74;
+        target = clamp(st - dx / spacing, -0.35, n - 0.65);
+        const now = performance.now(), dt = now - lastT;
+        if (dt > 0) vel = 0.8 * vel + 0.2 * ((e.clientX - lastX) / dt);
+        lastX = e.clientX; lastT = now;
+        kick();
+    });
+    function endDrag() {
+        if (!dragging) return;
+        dragging = false;
+        stage.classList.remove('dragging');
+        const spacing = (cards[0].offsetWidth || 320) * 0.74;
+        target = clamp(Math.round(target - (vel * 160) / spacing), 0, n - 1);
+        kick();
+    }
+    window.addEventListener('pointerup', endDrag);
+    window.addEventListener('pointercancel', endDrag);
+    stage.addEventListener('dragstart', function (e) { e.preventDefault(); });
+
+    // Clicking a side card brings it to the centre; a drag never triggers links
+    stage.addEventListener('click', function (e) {
+        if (moved > 6) { e.preventDefault(); e.stopPropagation(); moved = 0; return; }
+        const card = e.target.closest('.c3d-card');
+        if (card) {
+            const i = cards.indexOf(card);
+            if (i !== current()) { e.preventDefault(); goTo(i); }
+        }
+    }, true);
+
+    // Horizontal trackpad scroll + keyboard
+    let wheelT;
+    stage.addEventListener('wheel', function (e) {
+        if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) {
+            e.preventDefault();
+            target = clamp(target + e.deltaX / 260, -0.35, n - 0.65);
+            kick();
+            clearTimeout(wheelT);
+            wheelT = setTimeout(function () { target = clamp(Math.round(target), 0, n - 1); kick(); }, 140);
+        }
+    }, { passive: false });
+    stage.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowLeft') { e.preventDefault(); goTo(current() - 1); }
+        if (e.key === 'ArrowRight') { e.preventDefault(); goTo(current() + 1); }
+    });
+
+    if (prevBtn) prevBtn.addEventListener('click', function () { goTo(current() - 1); });
+    if (nextBtn) nextBtn.addEventListener('click', function () { goTo(current() + 1); });
+
+    window.addEventListener('resize', setHeight);
+    window.addEventListener('load', setHeight);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(setHeight);
+    setHeight();
+}
+
+document.addEventListener('DOMContentLoaded', function () {
+    initCarousel3D({
+        stage: '#internshipScroller', card: '.internship-card',
+        dots: '#indicators', prev: '#scrollLeft', next: '#scrollRight'
+    });
+    initCarousel3D({
+        stage: '#projectScroller', card: '.project-card',
+        dots: '#projectsIndicators', prev: '#projectPrev', next: '#projectNext'
+    });
+
+    // Skills: staggered reveal + 3D tilt
+    const skills = document.getElementById('skills');
+    if (!skills) return;
+    const cards = Array.from(skills.querySelectorAll('.skill-category'));
+    skills.classList.add('js-skills');
+    cards.forEach(function (c, i) { c.style.setProperty('--i', i); });
+    if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver(function (entries) {
+            entries.forEach(function (en) {
+                if (en.isIntersecting) { en.target.classList.add('in-view'); io.unobserve(en.target); }
+            });
+        }, { threshold: 0.2 });
+        cards.forEach(function (c) { io.observe(c); });
+    } else {
+        cards.forEach(function (c) { c.classList.add('in-view'); });
+    }
+    if (window.matchMedia('(hover: hover) and (pointer: fine)').matches &&
+        !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        cards.forEach(function (card) {
+            card.addEventListener('mousemove', function (e) {
+                const r = card.getBoundingClientRect();
+                const px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
+                card.style.setProperty('--ry', ((px - 0.5) * 12).toFixed(2) + 'deg');
+                card.style.setProperty('--rx', ((0.5 - py) * 10).toFixed(2) + 'deg');
+                card.style.setProperty('--gx', (px * 100).toFixed(1) + '%');
+                card.style.setProperty('--gy', (py * 100).toFixed(1) + '%');
+            });
+            card.addEventListener('mouseleave', function () {
+                card.style.setProperty('--rx', '0deg');
+                card.style.setProperty('--ry', '0deg');
             });
         });
     }
