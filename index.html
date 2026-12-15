@@ -20,7 +20,6 @@
                     <span class="logo-badge">RK</span>
                     <span class="logo-dash">-</span>
                     <span class="logo-text" aria-hidden="true"><span style="--i:0">P</span><span style="--i:1">o</span><span style="--i:2">r</span><span style="--i:3">t</span><span style="--i:4">f</span><span style="--i:5">o</span><span style="--i:6">l</span><span style="--i:7">i</span><span style="--i:8">o</span></span>
-                    <span class="logo-cursor"></span>
                 </a>
                 <ul class="nav-links">
                     <li><a href="#hero">Home</a></li>
@@ -31,7 +30,7 @@
                     <li><a href="#academic-scores">Academic</a></li> 
                     <li><a href="#about">About</a></li>
                     <li><a href="#contact">Contact</a></li>
-                    <li><a href="#" id="nav-chat-link">Ask AI</a></li>
+                    <li><a href="#" id="nav-chat-link"><i class="fas fa-wand-magic-sparkles"></i> Ask AI</a></li>
                 </ul>
                 <div class="hamburger">
                     <i class="fas fa-bars"></i>
@@ -146,6 +145,16 @@
     <!-- Skills Section -->
    <!-- Skills Section -->
 <section id="skills">
+    <div class="section-decor skills-decor" aria-hidden="true">
+        <span class="decor-ring r1"></span><span class="decor-ring r2"></span>
+        <span class="decor-orb o1"></span><span class="decor-orb o2"></span><span class="decor-orb o3"></span>
+        <i class="fas fa-code decor-ico" style="--x:5%;--y:10%;--d:0s;--s:3rem"></i>
+        <i class="fas fa-database decor-ico" style="--x:91%;--y:14%;--d:-2s;--s:2.8rem"></i>
+        <i class="fas fa-chart-pie decor-ico" style="--x:8%;--y:74%;--d:-4s;--s:2.6rem"></i>
+        <i class="fas fa-brain decor-ico" style="--x:89%;--y:70%;--d:-6s;--s:3rem"></i>
+        <i class="fas fa-terminal decor-ico" style="--x:48%;--y:4%;--d:-3s;--s:2.2rem"></i>
+        <i class="fas fa-microchip decor-ico" style="--x:30%;--y:92%;--d:-5s;--s:2.4rem"></i>
+    </div>
     <div class="container">
         <h2 class="section-title">Skills</h2>
         <div class="skills-grid">
@@ -816,6 +825,7 @@
         <h2 class="section-title">Academic Performance</h2>
         <div class="academic-container">
             <div class="academic-intro">
+                <div class="academic-badge"><i class="fas fa-graduation-cap"></i></div>
                 <p>Here's a summary of my academic performance throughout my B.Tech in Information Technology program.</p>
             </div>
             
@@ -826,57 +836,58 @@
                     <div class="status-col">Status</div>
                 </div>
                 
-                <div class="table-row">
+                <div class="table-row" style="--pct:98.2;--i:0">
                     <div class="sem-col">Semester 1</div>
                     <div class="score-col">9.82</div>
                     <div class="status-col"><span class="status-pass">Pass</span></div>
                 </div>
                 
-                <div class="table-row">
+                <div class="table-row" style="--pct:95.7;--i:1">
                     <div class="sem-col">Semester 2</div>
                     <div class="score-col">9.57</div>
                     <div class="status-col"><span class="status-pass">Pass</span></div>
                 </div>
                 
-                <div class="table-row">
+                <div class="table-row perfect" style="--pct:100.0;--i:2">
                     <div class="sem-col">Semester 3</div>
                     <div class="score-col">10</div>
                     <div class="status-col"><span class="status-pass">Pass</span></div>
                 </div>
                 
-                <div class="table-row">
+                <div class="table-row" style="--pct:96.0;--i:3">
                     <div class="sem-col">Semester 4</div>
                     <div class="score-col">9.60</div>
                     <div class="status-col"><span class="status-pass">Pass</span></div>
                 </div>
                 
-                <div class="table-row">
+                <div class="table-row" style="--pct:97.3;--i:4">
                     <div class="sem-col">Semester 5</div>
                     <div class="score-col">9.73</div>
                     <div class="status-col"><span class="status-pass">Pass</span></div>
                 </div>
                 
-                <div class="table-row">
+                <div class="table-row" style="--pct:96.5;--i:5">
                     <div class="sem-col">Semester 6</div>
                     <div class="score-col">9.65</div>
                     <div class="status-col"><span class="status-pass">pass</span></div>
                 </div>
                 
-                <div class="table-row">
+                <div class="table-row ongoing" style="--pct:0;--i:6">
                     <div class="sem-col">Semester 7</div>
-                    <div class="score-col">-</div>
+                    <div class="score-col">&ndash;</div>
                     <div class="status-col"><span class="status-ongoing">ongoing</span></div>
                 </div>
                 
-                <div class="table-row">
+                <div class="table-row upcoming" style="--pct:0;--i:7">
                     <div class="sem-col">Semester 8</div>
-                    <div class="score-col">-</div>
+                    <div class="score-col">&ndash;</div>
                     <div class="status-col"><span class="status-upcoming">Upcoming</span></div>
                 </div>
             </div>
             
             <div class="academic-summary">
-                <div class="summary-card">
+                <div class="summary-card cgpa">
+                    <div class="sc-icon"><i class="fas fa-star"></i></div>
                     <h3>Current CGPA</h3>
                     <div class="summary-value">9.74</div>
                     <p>Based on completed semesters</p>
@@ -884,10 +895,12 @@
                 
                
                 
-                <div class="summary-card">
+                <div class="summary-card completion">
+                    <div class="sc-icon"><i class="fas fa-flag-checkered"></i></div>
                     <h3>Completion</h3>
                     <div class="summary-value">75%</div>
                     <p>Program progress</p>
+                    <div class="progress-bar"><i style="--w:75%"></i></div>
                 </div>
             </div>
         </div>
@@ -964,14 +977,17 @@
 
                     <h3 class="form-title">Send me a message</h3>
                     <div class="form-group">
+                        <i class="fas fa-user field-ico"></i>
                         <input type="text" id="name" name="name" placeholder=" " required>
                         <label for="name">Your Name</label>
                     </div>
                     <div class="form-group">
+                        <i class="fas fa-envelope field-ico"></i>
                         <input type="email" id="email" name="email" placeholder=" " required>
                         <label for="email">Your Email</label>
                     </div>
                     <div class="form-group">
+                        <i class="fas fa-pen field-ico"></i>
                         <textarea id="message" name="message" placeholder=" " required></textarea>
                         <label for="message">Your Message</label>
                     </div>
@@ -1027,4 +1043,3 @@
 
 
 </html>
-
