@@ -16,7 +16,12 @@
     <header>
         <div class="container">
             <nav>
-                <a href="#" class="logo">RK-<span>Portfolio</span></a>
+                <a href="#" class="logo" aria-label="RK Portfolio">
+                    <span class="logo-badge">RK</span>
+                    <span class="logo-dash">-</span>
+                    <span class="logo-text" aria-hidden="true"><span style="--i:0">P</span><span style="--i:1">o</span><span style="--i:2">r</span><span style="--i:3">t</span><span style="--i:4">f</span><span style="--i:5">o</span><span style="--i:6">l</span><span style="--i:7">i</span><span style="--i:8">o</span></span>
+                    <span class="logo-cursor"></span>
+                </a>
                 <ul class="nav-links">
                     <li><a href="#hero">Home</a></li>
                     <li><a href="#skills">Skills</a></li>
@@ -184,121 +189,143 @@
 
     <!-- Certifications Section -->
 <section id="certifications">
+  <div class="section-decor cert-decor" aria-hidden="true">
+    <span class="decor-orb o1"></span><span class="decor-orb o2"></span><span class="decor-orb o3"></span>
+    <i class="fas fa-award decor-ico" style="--x:6%;--y:14%;--d:0s;--s:3rem"></i>
+    <i class="fas fa-certificate decor-ico" style="--x:91%;--y:16%;--d:-2s;--s:2.6rem"></i>
+    <i class="fas fa-medal decor-ico" style="--x:10%;--y:72%;--d:-4s;--s:2.4rem"></i>
+    <i class="fas fa-star decor-ico" style="--x:87%;--y:68%;--d:-6s;--s:2rem"></i>
+    <i class="fas fa-scroll decor-ico" style="--x:50%;--y:5%;--d:-3s;--s:2.2rem"></i>
+  </div>
   <h2 class="section-title">Certifications</h2>
   <div class="certifications-container">
     <div class="certifications-viewport" id="certificationsViewport">
       <div class="certifications-scroller" id="certificationsScroller">
         <div class="cert-card">
-          <div class="cert-img">
-            <i class="fas fa-building"></i>
-          </div>
+          <div class="cert-img"><i class="fas fa-building"></i></div>
           <div class="cert-content">
             <h3>TCS iON Career Edge</h3>
-            <p>Successfully completed TCS iON Career Edge course that covers Communication Skills, Presentation Skills, Soft Skills, Interview Skills, Business Etiquette, IT Foundation Skills, etc.</p>
-            <a href="https://drive.google.com/file/d/1qHFP8D6B5azmCRVH4PVertNAslNB8FuY/view?usp=drive_link" class="btn">View Certificate</a>
+            <div class="role-line">TCS iON</div>
+            <a href="https://drive.google.com/file/d/1qHFP8D6B5azmCRVH4PVertNAslNB8FuY/view?usp=drive_link" target="_blank" rel="noopener" class="btn">View Certificate</a>
           </div>
         </div>
-
-         <div class="cert-card">
-          <div class="cert-img">
-            <i class="fa-brands fa-python"></i>
-          </div>
-          <div class="cert-content">
-            <h3>geeks for geeks Python course</h3>
-            <p>
-            Completed a comprehensive course covering Python fundamentals, including data types, control structures, functions, file handling, 
-             and object-oriented programming. Gained hands-on experience through coding exercises and real-world problem-solving, strengthening  
-            core programming logic and Python proficiency.
-            </p>
-            <a href="https://drive.google.com/file/d/1v9ZV0E7jN2JZA_SWSDriIOHOefWnEZPE/view?usp=drive_link" class="btn">View Certificate</a>
-          </div>
-        </div>
-
         <div class="cert-card">
-          <div class="cert-img">
-            <i class="fas fa-chart-bar"></i>
-          </div>
+          <div class="cert-img"><i class="fa-brands fa-python"></i></div>
           <div class="cert-content">
-            <h3>Udemy - Power BI Course</h3>
-            <p>Gained hands-on experience in using Power BI to analyze, visualize, and present data effectively. Learned to build interactive dashboards and turn raw data into actionable business insights.</p>
-            <a href="https://udemy-certificate.s3.amazonaws.com/image/UC-a29ee73a-23e4-430f-b09f-3406fa624fff.jpg?v=1749497928000" class="btn">View Certificate</a>
+            <h3>Python Course</h3>
+            <div class="role-line">GeeksforGeeks</div>
+            <a href="https://drive.google.com/file/d/1v9ZV0E7jN2JZA_SWSDriIOHOefWnEZPE/view?usp=drive_link" target="_blank" rel="noopener" class="btn">View Certificate</a>
           </div>
         </div>
-
         <div class="cert-card">
-          <div class="cert-img">
-            <i class="fa-brands fa-python"></i>
-          </div>
+          <div class="cert-img"><i class="fas fa-chart-bar"></i></div>
           <div class="cert-content">
-            <h3>IBM - Data Analysis Using Python</h3>
-            <p>Developed practical skills in analyzing and visualizing data using Python. Gained proficiency in key libraries such as Pandas, NumPy, Matplotlib, and Seaborn for data cleaning and exploratory analysis.</p>
-            <a href="https://drive.google.com/file/d/1gqoIcI5jOb2wOAS6f1zV6zGqR4eCbYHj/view?usp=sharing" class="btn">View Certificate</a>
+            <h3>Power BI Course</h3>
+            <div class="role-line">Udemy</div>
+            <a href="https://udemy-certificate.s3.amazonaws.com/image/UC-a29ee73a-23e4-430f-b09f-3406fa624fff.jpg?v=1749497928000" target="_blank" rel="noopener" class="btn">View Certificate</a>
           </div>
         </div>
-        
         <div class="cert-card">
-          <div class="cert-img">
-            <i class="fa-solid fa-trophy"></i>
-          </div>
+          <div class="cert-img"><i class="fa-brands fa-python"></i></div>
           <div class="cert-content">
-            <h3>Btech 1st year rank holder</h3>
-            <p>🏅 B.Tech First Year – 1st Rank Holder
-Awarded for securing the highest academic rank in the first year of Bachelor of Technology. Demonstrated exceptional performance, dedication, and excellence across all core subject
-.</p>
-            <a href="https://drive.google.com/file/d/1eqe1NgvDiCVoX_l6M-WVvH5h6Smmpyn4/view?usp=drive_link" class="btn">View Certificate</a>
+            <h3>Data Analysis Using Python</h3>
+            <div class="role-line">IBM</div>
+            <a href="https://drive.google.com/file/d/1gqoIcI5jOb2wOAS6f1zV6zGqR4eCbYHj/view?usp=sharing" target="_blank" rel="noopener" class="btn">View Certificate</a>
           </div>
         </div>
-        
-        
         <div class="cert-card">
-          <div class="cert-img">
-            <i class="fa-solid fa-medal"></i>
-          </div>
+          <div class="cert-img"><i class="fas fa-flask"></i></div>
           <div class="cert-content">
-            <h3>Btech 3rd sem rank holder</h3>
-            <p>🏆 B.Tech 3rd Semester – 1st Rank Holder
-Recognized for outstanding academic achievement by securing the top rank in the third semester of the Bachelor of Technology program. A testament to consistent excellence, dedication, and mastery of core engineering subjects.
-</p>
-            <a href="https://drive.google.com/file/d/1enuWkLl4oXSX8vgaICEeF5xxD306sjpr/view?usp=drive_link" class="btn">View Certificate</a>
+            <h3>Data Science Course</h3>
+            <div class="role-line">National Skill Development Corporation (NSDC)</div>
+            <a href="#" target="_blank" rel="noopener" class="btn">View Certificate</a>
           </div>
         </div>
-        
         <div class="cert-card">
-          <div class="cert-img">
-            <i class="fa-solid fa-ranking-star"></i>
-          </div>
+          <div class="cert-img"><i class="fas fa-chart-line"></i></div>
           <div class="cert-content">
-            <h3>Btech 4Th sem rank holder</h3>
-            <p>🎖️ B.Tech 4th Semester – 3rd Rank Holder
-Achieved 3rd rank in the fourth semester of the Bachelor of Technology program, reflecting strong academic performance, consistent effort, and a solid grasp of engineering fundamentals.
-.</p>
-              
-            <a href="https://drive.google.com/file/d/1sh-BtI5VGw6fxH0nKZmctNDrafc-HiZa/view?usp=sharing" class="btn">View Certificate</a>
+            <h3>R Programming Course</h3>
+            <div class="role-line">GeeksforGeeks</div>
+            <a href="#" target="_blank" rel="noopener" class="btn">View Certificate</a>
           </div>
         </div>
-
-<div class="cert-card">
-          <div class="cert-img">
-            <i class="fa-solid fa-ranking-star"></i>
-          </div>
+        <div class="cert-card">
+          <div class="cert-img"><i class="fas fa-robot"></i></div>
           <div class="cert-content">
-            <h3>Btech 5Th sem rank holder</h3>
-            <p>🎖️ B.Tech 5th Semester – 1st Rank Holder
-Achieved 1st rank in the fifth semester of the Bachelor of Technology program, reflecting strong academic performance, consistent effort, and a solid grasp of engineering fundamentals.
-.</p>
-            <a href="https://drive.google.com/file/d/1KujHJRjqrpkqd9AqjxpTYeCVR3UAMd4O/view?usp=sharing" class="btn">View Certificate</a>
+            <h3>Yuva AI for All</h3>
+            <div class="role-line">National Institute of Electronics &amp; Information Technology (NIELIT)</div>
+            <a href="#" target="_blank" rel="noopener" class="btn">View Certificate</a>
+          </div>
+        </div>
+        <div class="cert-card">
+          <div class="cert-img"><i class="fas fa-database"></i></div>
+          <div class="cert-content">
+            <h3>Structured Query Language (SQL)</h3>
+            <div class="role-line">GeeksforGeeks</div>
+            <a href="#" target="_blank" rel="noopener" class="btn">View Certificate</a>
+          </div>
+        </div>
+        <div class="cert-card">
+          <div class="cert-img"><i class="fas fa-briefcase"></i></div>
+          <div class="cert-content">
+            <h3>McKinsey.org Forward Program</h3>
+            <div class="role-line">McKinsey &amp; Company</div>
+            <a href="#" target="_blank" rel="noopener" class="btn">View Certificate</a>
+          </div>
+        </div>
+        <div class="cert-card">
+          <div class="cert-img"><i class="fas fa-file-excel"></i></div>
+          <div class="cert-content">
+            <h3>Excel: Pivot Tables &amp; Analysis</h3>
+            <div class="role-line">Udemy</div>
+            <a href="#" target="_blank" rel="noopener" class="btn">View Certificate</a>
+          </div>
+        </div>
+        <div class="cert-card">
+          <div class="cert-img"><i class="fa-solid fa-trophy"></i></div>
+          <div class="cert-content">
+            <h3>B.Tech 1st Year Rank Holder</h3>
+            <div class="role-line">1st Rank</div>
+            <a href="https://drive.google.com/file/d/1eqe1NgvDiCVoX_l6M-WVvH5h6Smmpyn4/view?usp=drive_link" target="_blank" rel="noopener" class="btn">View Certificate</a>
+          </div>
+        </div>
+        <div class="cert-card">
+          <div class="cert-img"><i class="fa-solid fa-medal"></i></div>
+          <div class="cert-content">
+            <h3>B.Tech 3rd Sem Rank Holder</h3>
+            <div class="role-line">1st Rank</div>
+            <a href="https://drive.google.com/file/d/1enuWkLl4oXSX8vgaICEeF5xxD306sjpr/view?usp=drive_link" target="_blank" rel="noopener" class="btn">View Certificate</a>
+          </div>
+        </div>
+        <div class="cert-card">
+          <div class="cert-img"><i class="fa-solid fa-ranking-star"></i></div>
+          <div class="cert-content">
+            <h3>B.Tech 4th Sem Rank Holder</h3>
+            <div class="role-line">3rd Rank</div>
+            <a href="https://drive.google.com/file/d/1sh-BtI5VGw6fxH0nKZmctNDrafc-HiZa/view?usp=sharing" target="_blank" rel="noopener" class="btn">View Certificate</a>
+          </div>
+        </div>
+        <div class="cert-card">
+          <div class="cert-img"><i class="fa-solid fa-ranking-star"></i></div>
+          <div class="cert-content">
+            <h3>B.Tech 5th Sem Rank Holder</h3>
+            <div class="role-line">1st Rank</div>
+            <a href="https://drive.google.com/file/d/1KujHJRjqrpkqd9AqjxpTYeCVR3UAMd4O/view?usp=sharing" target="_blank" rel="noopener" class="btn">View Certificate</a>
           </div>
         </div>
       </div>
     </div>
-              
-    <div class="cert-indicators" id="certificationsIndicators">
-      <!-- Indicators will be generated by JavaScript -->
+
+    <div class="scroll-controls">
+      <button class="scroll-btn" id="certPrev" aria-label="Previous certificate"><i class="fas fa-chevron-left"></i></button>
+      <button class="scroll-btn" id="certNext" aria-label="Next certificate"><i class="fas fa-chevron-right"></i></button>
     </div>
-    
+
+    <div class="cert-indicators" id="certificationsIndicators"></div>
+
     <div class="swipe-hint">
       <i class="fas fa-arrows-alt-h"></i>
-      <span>Swipe to see more certifications</span>
+      <span>Drag, swipe or use the arrows to explore</span>
     </div>
   </div>
 </section>
@@ -418,6 +445,25 @@ Achieved 1st rank in the fifth semester of the Bachelor of Technology program, r
                        </div>
                     </div>
                 </div>
+                <div class="internship-card">
+                    <div class="internship-img"><i class="fas fa-database"></i></div>
+                    <div class="internship-content">
+                        <span class="internship-date">27 Sep 2026 - 7 Nov 2026</span>
+                        <h3>BeeSkilled</h3>
+                        <div class="role-line">Data Science Intern</div>
+                        <a href="#" class="btn">View certificate</a>
+                    </div>
+                </div>
+
+                <div class="internship-card">
+                    <div class="internship-img"><i class="fas fa-brain"></i></div>
+                    <div class="internship-content">
+                        <span class="internship-date current"><span class="live-dot"></span>Currently Ongoing</span>
+                        <h3>Cyberathon Technology Pvt. Ltd.</h3>
+                        <div class="role-line">Data Science Intern</div>
+                    </div>
+                </div>
+
             </div>
             
             <div class="scroll-controls">
@@ -654,6 +700,87 @@ Achieved 1st rank in the fifth semester of the Bachelor of Technology program, r
                             </div>
                         </div>
                     </div>-->
+                    <div class="project-card">
+                        <div class="project-img"><i class="fas fa-user-minus"></i></div>
+                        <div class="project-content">
+                            <h3>Churn Analysis &amp; Customer Intelligence</h3>
+                            <div class="project-tech"><span class="tech-tag">Python</span><span class="tech-tag">SQL</span><span class="tech-tag">Pandas</span><span class="tech-tag">Data Visualization</span><span class="tech-tag">KPI Analysis</span></div>
+                            <div class="project-links">
+                                <a href="#"><i class="fab fa-github"></i> Code</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="project-card">
+                        <div class="project-img"><i class="fas fa-robot"></i></div>
+                        <div class="project-content">
+                            <h3>Company Website Chatbot</h3>
+                            <div class="role-line">RAG + LLM Hybrid</div>
+                            <div class="project-tech"><span class="tech-tag">Python</span><span class="tech-tag">RAG</span><span class="tech-tag">LLM</span><span class="tech-tag">NLP</span><span class="tech-tag">Vector Search</span></div>
+                            <div class="project-links">
+                                <a href="#"><i class="fab fa-github"></i> Code</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="project-card">
+                        <div class="project-img"><i class="fas fa-file-lines"></i></div>
+                        <div class="project-content">
+                            <h3>Resume Screener</h3>
+                            <div class="project-tech"><span class="tech-tag">Python</span><span class="tech-tag">NLP</span><span class="tech-tag">Machine Learning</span><span class="tech-tag">Streamlit</span></div>
+                            <div class="project-links">
+                                <a href="#"><i class="fab fa-github"></i> Code</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="project-card">
+                        <div class="project-img"><i class="fas fa-microphone-lines"></i></div>
+                        <div class="project-content">
+                            <h3>Fluency Galaxy</h3>
+                            <div class="role-line">Impromptu Speaking Trainer</div>
+                            <div class="project-tech"><span class="tech-tag">HTML</span><span class="tech-tag">CSS</span><span class="tech-tag">JavaScript</span></div>
+                            <div class="project-links">
+                                <a href="#"><i class="fab fa-github"></i> Code</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="project-card">
+                        <div class="project-img"><i class="fas fa-shapes"></i></div>
+                        <div class="project-content">
+                            <h3>ShapeStream</h3>
+                            <div class="role-line">Gesture-Controlled Media Player</div>
+                            <div class="project-tech"><span class="tech-tag">Python</span><span class="tech-tag">OpenCV</span><span class="tech-tag">MediaPipe</span><span class="tech-tag">Computer Vision</span></div>
+                            <div class="project-links">
+                                <a href="#"><i class="fab fa-github"></i> Code</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="project-card">
+                        <div class="project-img"><i class="fas fa-hand-sparkles"></i></div>
+                        <div class="project-content">
+                            <h3>Summon</h3>
+                            <div class="role-line">Gesture-Based Character Summoning</div>
+                            <div class="project-tech"><span class="tech-tag">Python</span><span class="tech-tag">OpenCV</span><span class="tech-tag">MediaPipe</span><span class="tech-tag">Computer Vision</span></div>
+                            <div class="project-links">
+                                <a href="#"><i class="fab fa-github"></i> Code</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="project-card">
+                        <div class="project-img"><i class="fas fa-video"></i></div>
+                        <div class="project-content">
+                            <h3>Gesture-Controlled Virtual Background</h3>
+                            <div class="project-tech"><span class="tech-tag">Python</span><span class="tech-tag">OpenCV</span><span class="tech-tag">MediaPipe</span></div>
+                            <div class="project-links">
+                                <a href="#"><i class="fab fa-github"></i> Code</a>
+                            </div>
+                        </div>
+                    </div>
+
                 </div>
             </div>
             
@@ -797,45 +924,61 @@ Achieved 1st rank in the fifth semester of the Bachelor of Technology program, r
 
     <!-- Contact Section -->
     <section id="contact">
+        <div class="section-decor contact-decor" aria-hidden="true">
+            <span class="decor-orb o1"></span><span class="decor-orb o2"></span><span class="decor-orb o3"></span>
+            <i class="fas fa-envelope decor-ico" style="--x:5%;--y:14%;--d:0s;--s:2.6rem"></i>
+            <i class="fas fa-paper-plane decor-ico" style="--x:92%;--y:12%;--d:-2s;--s:2.4rem"></i>
+            <i class="fas fa-comments decor-ico" style="--x:8%;--y:78%;--d:-4s;--s:2.6rem"></i>
+            <i class="fas fa-at decor-ico" style="--x:90%;--y:74%;--d:-6s;--s:2.2rem"></i>
+        </div>
         <div class="container">
             <h2 class="section-title">Get In Touch</h2>
+            <p class="contact-lead">Have an opportunity, a project idea, or just want to say hi? My inbox is always open.</p>
             <div class="contact-container">
                 <div class="contact-info">
+                    <span class="availability"><span class="live-dot"></span>Open to opportunities</span>
                     <h3>Let's Connect</h3>
-                    <p><i class="fas fa-envelope"></i>rutujakshirsagar397@gmail.com</p>
-                    <p><i class="fas fa-phone"></i> 9921286511</p>
-                    <p><i class="fas fa-map-marker-alt"></i> Nagpur ,Maharastara</p>
+                    <a class="contact-item" href="mailto:rutujakshirsagar397@gmail.com">
+                        <span class="ci-icon"><i class="fas fa-envelope"></i></span>
+                        <span class="ci-text"><small>Email</small>rutujakshirsagar397@gmail.com</span>
+                    </a>
+                    <a class="contact-item" href="tel:+919921286511">
+                        <span class="ci-icon"><i class="fas fa-phone"></i></span>
+                        <span class="ci-text"><small>Phone</small>9921286511</span>
+                    </a>
+                    <div class="contact-item">
+                        <span class="ci-icon"><i class="fas fa-map-marker-alt"></i></span>
+                        <span class="ci-text"><small>Location</small>Nagpur, Maharashtra</span>
+                    </div>
                     <div class="social-links">
-                        <a href="https://github.com/Rutuja-kshirsagar1"><i class="fab fa-github"></i></a>
-                        <a href="https://www.linkedin.com/in/rutuja-kshirsagar-16594432b/"><i class="fab fa-linkedin"></i></a>
-                        <a href="#"><i class="fab fa-twitter"></i></a>
-                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="https://github.com/Rutuja-kshirsagar1" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                        <a href="https://www.linkedin.com/in/rutuja-kshirsagar-16594432b/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
                     </div>
                 </div>
 
                 <form id="contactForm" class="contact-form" action="https://formsubmit.co/rutujakshirsagar397@gmail.com" method="POST">
-    <!-- Add these hidden fields for better functionality -->
-    <input type="hidden" name="_subject" value="New portfolio message!">
-    <input type="hidden" name="_template" value="table">
-    <input type="hidden" name="_next" value="thank-you.html" >
-    <input type="hidden" name="_captcha" value="false">
-    
-    <div class="form-group">
-        <label for="name">Name</label>
-        <input type="text" id="name" name="name" required>
-    </div>
-    <div class="form-group">
-        <label for="email">Email</label>
-        <input type="email" id="email" name="email" required>
-    </div>
-    <div class="form-group">
-        <label for="message">Message</label>
-        <textarea id="message" name="message" required></textarea>
-    </div>
-    <button type="submit" class="btn">Send Message</button> 
-</form>
-                
-                
+                    <input type="hidden" name="_subject" value="New portfolio message!">
+                    <input type="hidden" name="_template" value="table">
+                    <input type="hidden" name="_next" value="thank-you.html">
+                    <input type="hidden" name="_captcha" value="false">
+
+                    <h3 class="form-title">Send me a message</h3>
+                    <div class="form-group">
+                        <input type="text" id="name" name="name" placeholder=" " required>
+                        <label for="name">Your Name</label>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" id="email" name="email" placeholder=" " required>
+                        <label for="email">Your Email</label>
+                    </div>
+                    <div class="form-group">
+                        <textarea id="message" name="message" placeholder=" " required></textarea>
+                        <label for="message">Your Message</label>
+                    </div>
+                    <button type="submit" class="btn"><span>Send Message</span> <i class="fas fa-paper-plane"></i></button>
+                </form>
+            </div>
+        </div>
     </section>
     
     
