@@ -1,8 +1,3 @@
-/*
- * Splash Cursor: WebGL fluid simulation that trails the cursor in swirling ink
- * and bursts into a splash on click / tap.
- * Based on the open-source WebGL-Fluid-Simulation by Pavel Dobryakov (MIT).
- */
 (function () {
     'use strict';
 
