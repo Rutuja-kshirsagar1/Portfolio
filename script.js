@@ -3,6 +3,7 @@
 
     // Skip for people who prefer reduced motion
     if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (window.matchMedia('(pointer: coarse)').matches || window.innerWidth < 768) return;
 
     var isSmall = window.innerWidth < 768;
 
